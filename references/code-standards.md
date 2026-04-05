@@ -63,6 +63,45 @@ Closes #123
 - 命名：语义化，驼峰/下划线统一
 - 函数长度：≤ 50 行
 
+## 命名规范（跨语言）
+
+| 对象 | 规范 | 示例 |
+|------|------|------|
+| 类名 | PascalCase | `OrderController`, `UserService`, `ProductModel` |
+| 方法名 / 函数名 | camelCase | `getList`, `createOrder`, `findById` |
+| 变量名 | camelCase | `$userId`, `$orderList`, `isActive` |
+| 文件名 | 与类名一致 | `OrderController.php`, `user_service.py` |
+| 数据库表 | snake_case 复数 | `orders`, `order_items`, `user_profiles` |
+| 数据库字段 | snake_case | `user_id`, `created_at`, `is_deleted` |
+| API 路径 | kebab-case | `/api/v1/user-profile`, `/order-items` |
+| 配置项 | snake_case | `max_retry_count`, `cache_ttl` |
+| 常量 | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT`, `DEFAULT_PAGE_SIZE` |
+
+### 各语言建议
+
+**Python：**
+- 类名：PascalCase
+- 函数/变量：snake_case
+- 私有属性：`_<name>`
+- 文件名：snake_case.py
+
+**JavaScript/TypeScript：**
+- 类名：PascalCase
+- 函数/变量：camelCase
+- 常量：UPPER_SNAKE_CASE
+- 文件名：camelCase.ts 或 PascalCase.ts（组件）
+
+**PHP：**
+- 类名：PascalCase
+- 方法/变量：camelCase
+- 文件名：PascalCase.php
+
+**Go：**
+- 结构体：PascalCase
+- 函数/变量：camelCase
+- 包名：全小写，简单词
+- 文件名：snake_case.go
+
 ## 单元测试标准
 
 - 覆盖率：≥ 80%

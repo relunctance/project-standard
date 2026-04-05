@@ -1,55 +1,179 @@
 ---
 name: project-standard
-description: 项目标准规范库。适用于项目巡检、架构评审、需求对齐、代码审查等场景。当需要从产品视角、项目视角、技术视角评估或建设一个项目时使用。覆盖需求标准、进度管理、质量规范、架构设计、代码规范、安全规范等。
+description: |
+  四视角项目巡检标准库。适用于 auto-evolve 扫描任何项目时的标准参照。
+  当需要进行项目巡检、架构评审、需求对齐、代码审查，或调用 auto-evolve scan 时使用。
+  覆盖用户视角、产品视角、项目视角、技术视角的完整检查清单。
+  当用户提到「巡检」「项目标准」「检查项目」「评估项目」时使用。
 ---
 
-# 项目标准规范库
+# project-standard
 
-本 Skill 是团队项目标准的核心参考库，涵盖产品、项目、技术三大视角。
+**四视角项目巡检标准库** — auto-evolve 的评判标准参照。
 
-## 快速索引
+> 任何项目都能用四视角巡检：用户 → 产品 → 项目 → 技术。
 
-| 场景 | 使用的标准 |
-|------|-----------|
-| 项目巡检 | [项目巡检标准](references/project-inspection.md) |
-| 需求评审 | [需求标准](references/product-requirements.md) |
-| 架构设计 | [架构设计标准](references/architecture.md) |
-| 代码开发 | [代码规范](references/code-standards.md) |
-| 安全审查 | [安全规范](references/security.md) |
-| 上线发布 | [发布标准](references/release.md) |
+---
 
-## 三视角标准总览
+## 核心理念
 
-### 产品视角
-- [需求标准](references/product-requirements.md)
-- [产品设计标准](references/product-design.md)
-- [指标体系标准](references/metrics.md)
+**四视角不是四个团队的工作，是同一个人审视项目的四个角度。**
 
-### 项目视角
-- [项目巡检标准](references/project-inspection.md)
-- [进度管理标准](references/project-progress.md)
-- [风险管理标准](references/risk-management.md)
-- [质量标准](references/quality.md)
-- [沟通协同标准](references/communication.md)
+当你接到一个项目，无论是自己做的还是别人做的，都要从这四个视角过一遍：
 
-### 技术视角
-- [架构设计标准](references/architecture.md)
-- [代码规范](references/code-standards.md)
-- [安全规范](references/security.md)
-- [技术选型标准](references/tech-selection.md)
-- [发布标准](references/release.md)
-- [运维标准](references/operations.md)
+| 视角 | 问自己 | 例子 |
+|------|---------|------|
+| 👤 **用户** | 我用起来顺手吗 | CLI 直不直观、报错说不说人话 |
+| 📦 **产品** | 它说到做到了吗 | README 承诺的功能实现了多少 |
+| 🏗 **项目** | 运作方式健康吗 | learnings 有没有闭环、巡检有没有节奏 |
+| ⚙️ **技术** | 代码本身健康吗 | 重复代码、测试覆盖率、安全漏洞 |
+
+**优先级**：用户 > 产品 > 项目 > 技术
+
+---
+
+## 四视角速查
+
+### 👤 用户视角
+
+**核心问题：这个工具/产品用起来顺手吗？**
+
+| 维度 | 问什么 |
+|------|--------|
+| CLI/交互设计 | 参数名直观吗？默认值合理吗？help 清晰吗？ |
+| 学习门槛 | 新人上手要多久？文档够吗？ |
+| 错误提示 | 报错是说人话还是说机器话？ |
+| 容错性 | 某一步失败了会怎样？会丢数据吗？ |
+| 操作流程度 | 完成一个操作要几步？能更少吗？ |
+
+→ 详见：[references/user/user-perspective.md](references/user/user-perspective.md)
+
+### 📦 产品视角
+
+**核心问题：这个项目声称解决什么，实际做到了吗？**
+
+| 维度 | 问什么 |
+|------|--------|
+| README 承诺 | README 写的功能，实际做到了吗？ |
+| 痛点解决 | 文档里 ❌ 标记的痛点，哪些还没解决？ |
+| 功能完整性 | 声称的 feature 是完整实现还是半成品？ |
+| 文档一致性 | 文档和代码说的是同一件事吗？ |
+
+→ 详见：[references/product-requirements.md](references/product-requirements.md)
+
+### 🏗 项目视角
+
+**核心问题：这个项目的运作方式健康吗？**
+
+| 维度 | 问什么 |
+|------|--------|
+| learnings 闭环 | 上次发现的问题追踪了吗？learnings 有积累吗？ |
+| 巡检节奏 | 有没有稳定的巡检节奏还是想起来才扫？ |
+| 配置合理性 | 配置项是否合理？有无过度配置？ |
+| 依赖管理 | 依赖是否过多、过旧、有安全风险？ |
+
+→ 详见：[references/project-inspection.md](references/project-inspection.md)
+
+### ⚙️ 技术视角
+
+**核心问题：代码本身健康吗？**
+
+| 维度 | 问什么 |
+|------|--------|
+| 代码质量 | 重复代码、长函数、坏味道 |
+| 架构设计 | 模块间耦合是否合理？ |
+| 测试覆盖 | 核心逻辑有测试吗？ |
+| 性能安全 | 有无明显性能问题或安全漏洞？ |
+
+→ 详见：[references/code-standards.md](references/code-standards.md)
+
+---
+
+## 项目分类系统 v2.0
+
+**两级分类**：业务形态（决定巡检重点）+ 技术栈（决定具体检查方式）。
+
+### Level 1 业务形态
+
+| 业务形态 | 说明 | 权重重点 |
+|----------|------|---------|
+| **前端应用** | Web / 移动 App / 桌面 App / 小程序 / 插件 | 用户 35% / 技术 25% |
+| **后端服务** | REST/gRPC API / 微服务 / CLI / 中间件 / DevOps | 技术 35% / 用户 25% |
+| **智能体/AI** | Skill / Agent / ML Pipeline / AI 服务 | 产品 30% / 用户 25% |
+| **基础设施** | IoT / 嵌入式 / 区块链 / 数据管道 | 技术 40% / 项目 25% |
+| **内容与文档** | SSG 文档站 / API 文档 / 静态博客 | 产品 35% / 用户 30% |
+| **通用项目** | 无法归入以上类型的项目 | 均等 25% 各视角 |
+
+### Level 2 技术栈
+
+技术栈不改变视角权重，但决定具体检查项（Python 类型提示 / Go 错误处理 / Rust 生命周期等）。
+
+→ 详见：[references/project-types.md](references/project-types.md)
+
+---
+
+## 与 auto-evolve 的配合
+
+auto-evolve 扫描项目时，会自动参照本 skill 的标准：
+
+```
+auto-evolve scan
+    ↓
+判断项目类型（Skill / CLI / 库 / Web）
+    ↓
+四视角巡检 × 项目类型权重
+    ↓
+输出分组报告（按视角 + 按项目）
+    ↓
+参照 project-standard reference 给出评判标准
+```
+
+---
+
+## 快速使用
+
+### 作为巡检标准参照
+
+直接加载对应 reference 文件：
+
+```
+references/user/user-perspective.md      → 用户视角检查清单
+references/product-requirements.md        → 产品视角检查清单
+references/project-inspection.md         → 项目视角检查清单
+references/code-standards.md             → 技术视角检查清单
+references/project-types.md             → 项目类型定义
+```
+
+### 作为 auto-evolve 的标准库
+
+auto-evolve 会自动加载本 skill 作为评判标准，无需额外配置。
+
+---
+
+## 目录结构
+
+```
+project-standard/
+├── SKILL.md
+├── references/
+│   ├── user/
+│   │   └── user-perspective.md       ← 用户视角标准
+│   ├── product-requirements.md        ← 产品视角标准
+│   ├── project-inspection.md          ← 项目视角标准
+│   ├── project-types.md              ← 项目分类系统
+│   ├── code-standards.md              ← 技术视角标准
+│   ├── architecture.md               ← 架构设计标准
+│   ├── security.md                   ← 安全规范
+│   ├── metrics.md                    ← 指标体系
+│   └── inspection-template.md         ← 巡检报告模板
+└── _meta.json
+```
+
+---
 
 ## 核心原则
 
-1. **产品视角**：需求清晰、目标明确、指标可衡量
-2. **项目视角**：计划可控、风险可视、交付有质量
-3. **技术视角**：架构合理、代码规范、安全可靠
-
-## 使用方式
-
-当需要进行项目巡检时，加载 `references/project-inspection.md` 获取完整的巡检检查清单。
-
-当需要评审架构时，加载 `references/architecture.md`。
-
-当需要审查代码时，加载 `references/code-standards.md`。
+1. **用户优先** — 用户体验是一切的前提，技术再好不好用也没意义
+2. **说到做到** — README 承诺的功能必须实现，文档必须与代码一致
+3. **持续改进** — 有巡检节奏，learnings 有闭环，不是想起来才扫
+4. **技术为用** — 技术选型和代码质量服务于产品目标，不是炫技
