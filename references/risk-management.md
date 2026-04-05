@@ -1,90 +1,76 @@
-# 风险管理标准
+# Risk Management Standards
 
-> **两种思维方式**：传统风险评估 + Pre-mortem 方法。前者问「可能出什么错」，后者问「假设已经失败了，为什么」。研究显示 Pre-mortem 能多发现 30% 的问题——因为消除了乐观偏差。
+> **Two thinking modes**: traditional risk assessment asks "what could go wrong?" — Pre-mortem asks "assume it already failed, why?"
 
-## Pre-mortem 方法（推荐在重要发版前使用）
-
-### 为什么 Pre-mortem > 传统风险评估
-
-| 方式 | 问题 | 偏差 |
-|------|------|------|
-| **传统风险评估** | 「可能出什么错？」 | 乐观偏差过滤答案 |
-| **Pre-mortem** | 「已经失败了，原因是什么？」 | 解放诚实分析 |
-
-### 6 步流程
-
-1. **设定场景**：「现在是 X 月 Y 日，项目完全失败了」
-2. **头脑风暴**：列出 10+ 个失败原因（不过滤，完全开放）
-3. **分类**：人员（People）、流程（Process）、技术（Technology）、外部（External）
-4. **评级**：概率 × 影响（H/M/L）
-5. **预防**：Top 3 失败原因给出具体预防行动
-6. **监控**：定义早期预警信号
-
-### Pre-mortem Output 模板
-
-```
-PROJECT: [项目名称]
-FAILURE SCENARIO:「现在是 [日期]，[项目] 完全失败了。」
-
-WHY IT FAILED:
-
-👥 PEOPLE: [原因] - 概率×影响: H/H | 预防: [x] | 预警: [y]
-⚙️ PROCESS: [原因] - 概率×影响: M/H | 预防: [x] | 预警: [y]
-💻 TECHNOLOGY: [原因] - 概率×影响: L/H | 预防: [x] | 预警: [y]
-🌍 EXTERNAL: [原因] - 概率×影响: M/M | 预防: [x] | 预警: [y]
-
-TOP 3 PRIORITIES:
-1. [风险] → [具体行动]
-2. [风险] → [具体行动]
-3. [风险] → [具体行动]
-
-WARNING SIGNS TO MONITOR:
-□ [早期指标 1]
-□ [早期指标 2]
-```
-
-### 常见失败分类
-
-| 类别 | 常见原因 |
-|------|----------|
-| **👥 人员** | 关键人员离职、技能差距、方向不一致 |
-| **⚙️ 流程** | 时间线过于激进、范围蔓延、依赖问题 |
-| **💻 技术** | 无法扩展、集成失败、安全漏洞 |
-| **🌍 外部** | 市场变化、竞品动作、政策调整 |
+Research shows Pre-mortem finds 30% more problems than traditional risk assessment.
 
 ---
 
-## 风险识别
+## Pre-mortem Method (Recommended for Major Releases)
 
-### 常见风险类别
+### Why Pre-mortem > Traditional Risk Assessment
 
-| 类别 | 常见风险 |
-|------|----------|
-| 人员 | 关键人员离职、技能不足 |
-| 技术 | 技术选型失误、架构缺陷 |
-| 进度 | 需求变更、依赖延迟 |
-| 资源 | 预算超支、人力不足 |
-| 外部 | 政策变化、供应商风险 |
+| Approach | Question | Bias |
+|----------|---------|------|
+| Traditional | "What might go wrong?" | Optimism filter |
+| **Pre-mortem** | "Assume it already failed — why?" | Liberates honest analysis |
 
-## 风险评估矩阵
+### 6-Step Process
 
-|  | 影响低 | 影响中 | 影响高 |
-|--|--------|--------|--------|
-| **概率高** | 中 | 高 | 高 |
-| **概率中** | 低 | 中 | 高 |
-| **概率低** | 低 | 低 | 中 |
+1. **Set the scene**: "It's [date], the project has completely failed"
+2. **Brainstorm**: List 10+ reasons why (no filtering)
+3. **Categorize**: People / Process / Technology / External
+4. **Rate**: Probability × Impact (H/M/L)
+5. **Prevent**: Top 3 failure causes → specific prevention actions
+6. **Monitor**: Define early warning signals
 
-## 风险应对策略
+### Pre-mortem Output Template
 
-| 策略 | 适用场景 |
-|------|----------|
-| 规避 | 风险高且概率高，改变计划 |
-| 转移 | 超出能力范围，保险/外包 |
-| 缓解 | 降低概率或影响 |
-| 接受 | 风险低或不可避免 |
+```markdown
+PROJECT: [Name]
+FAILURE SCENARIO: "It's [date], [project] has completely failed."
 
-## 风险跟踪
+WHY IT FAILED:
 
-- 风险清单每周更新
-- 高风险项每日检查
-- 风险升级：48h 未解决自动升级
+👥 PEOPLE: [reason] - P×I: H/H | Prevention: [x] | Warning: [y]
+⚙️ PROCESS: [reason] - P×I: M/H | Prevention: [x] | Warning: [y]
+💻 TECHNOLOGY: [reason] - P×I: L/H | Prevention: [x] | Warning: [y]
+🌍 EXTERNAL: [reason] - P×I: M/M | Prevention: [x] | Warning: [y]
+
+TOP 3 PRIORITIES:
+1. [Risk] → [Action]
+2. [Risk] → [Action]
+3. [Risk] → [Action]
+
+WARNING SIGNS TO MONITOR:
+□ [Early indicator 1]
+□ [Early indicator 2]
+```
+
+### Common Failure Categories
+
+| Category | Common Causes |
+|----------|--------------|
+| 👥 People | Key person leaves, skill gap, misaligned direction |
+| ⚙️ Process | Aggressive timeline, scope creep, dependency failures |
+| 💻 Technology | Can't scale, integration failures, security breach |
+| 🌍 External | Market shift, competitor move, regulatory change |
+
+---
+
+## Traditional Risk Assessment
+
+### Risk Matrix
+
+| | Low Impact | Medium Impact | High Impact |
+|---|---|---|---|
+| **High Probability** | 🔴 Monitor | 🔴 Mitigate | 🔴 Avoid |
+| **Medium Probability** | 🟡 Accept | 🟡 Mitigate | 🔴 Mitigate |
+| **Low Probability** | 🟢 Accept | 🟡 Accept | 🟡 Mitigate |
+
+### Risk Response Strategies
+
+- **Avoid**: Eliminate the cause entirely
+- **Mitigate**: Reduce probability or impact
+- **Transfer**: Insurance, outsourcing, partnerships
+- **Accept**: Document and monitor

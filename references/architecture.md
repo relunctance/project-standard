@@ -1,68 +1,117 @@
-# 架构设计标准
+# Architecture Design Standards
 
-## 架构评审触发条件
+> Architecture decisions shape the entire system. Bad architecture is expensive to fix.
 
-- 新项目立项
-- 重大架构变更
-- 技术选型重大调整
-- 用户反馈严重性能/可用性问题
+---
 
-## 评审检查清单
+## Architecture Review Triggers
 
-### 1. 功能性
-- [ ] 核心业务流程全覆盖
-- [ ] 功能边界清晰
-- [ ] 扩展点预留充分
+Architecture review is required when:
 
-### 2. 性能
-- [ ] QPS 评估完整
-- [ ] 响应时间目标明确
-- [ ] 数据存储容量规划
+| Trigger | Description | Required |
+|---------|-------------|---------|
+| New project | Initial architecture design | ✅ Required |
+| Major refactor | Restructuring core modules | ✅ Required |
+| New technology | Adding unfamiliar tech stack | ✅ Required |
+| Performance issues | System cannot meet SLAs | ✅ Required |
+| Scale milestone | 10x growth expected | ✅ Required |
+| Security incident | After any security breach | ✅ Required |
+| Quarterly review | Regular architecture health check | 🟡 Recommended |
 
-### 3. 可用性
-- [ ] 无单点故障
-- [ ] 故障隔离机制
-- [ ] 降级熔断策略
+---
 
-### 4. 扩展性
-- [ ] 水平扩展能力
-- [ ] 模块解耦
-- [ ] 插件机制
+## Architecture Review Dimensions
 
-### 5. 安全性
-- [ ] 认证授权机制
-- [ ] 数据加密
-- [ ] 审计日志
+### 1. System Boundaries
 
-### 6. 可维护性
-- [ ] 代码规范
-- [ ] 文档完整
-- [ ] 监控告警
+- [ ] Clear separation between internal and external interfaces
+- [ ] Well-defined module boundaries with single responsibility
+- [ ] No circular dependencies between modules
+- [ ] Clear data ownership (who owns which data)
 
-### 7. 成本
-- [ ] 建设成本
-- [ ] 运维成本
-- [ ] 扩展成本
+### 2. Module Architecture
 
-## 架构设计原则
+- [ ] Modules are independently deployable
+- [ ] No God modules (modules that know everything)
+- [ ] Feature modules are isolated from shared infrastructure
+- [ ] Clear dependency direction (high-level modules don't depend on low-level)
 
-1. **高可用**：无单点、故障自恢复、多级降级
-2. **可扩展**：服务无状态、水平扩展优先、模块解耦
-3. **简单性**：KISS、避免过度设计、渐进式演进
-4. **安全性**：零信任、纵深防御、安全默认值
-5. **可观测性**：日志、指标、链路追踪统一
+### 3. Core Algorithms
 
-## 常见架构模式选择
+- [ ] Critical paths have documented algorithms
+- [ ] Time complexity acceptable for scale requirements
+- [ ] Space complexity within resource constraints
+- [ ] Edge cases handled (null, empty, max load)
 
-| 场景 | 推荐架构 |
-|------|----------|
-| 传统 Web 应用 | 分层架构 |
-| 大型复杂系统 | 微服务 |
-| 异步处理 | 事件驱动 |
-| 读写分离 | CQRS |
-| 复杂业务领域 | DDD |
-| 业务与技术解耦 | 六边形架构 |
+### 4. Technology Selection
 
-## 架构评审报告模板
+- [ ] Technology choice matches problem type (CPU-bound vs I/O-bound vs memory-bound)
+- [ ] Team has capacity to maintain chosen technology
+- [ ] Community/long-term support is active
+- [ ] License is acceptable for the use case
 
-见 `architecture-review` Skill。
+### 5. Error Handling & Resilience
+
+- [ ] Graceful degradation when components fail
+- [ ] Circuit breakers for external dependencies
+- [ ] Retry policies with exponential backoff
+- [ ] Timeout everywhere external calls are made
+- [ ] Bulkhead pattern for isolating failures
+
+### 6. Observability
+
+- [ ] Structured logging at every entry/exit point
+- [ ] Distributed tracing for cross-service calls
+- [ ] Metrics: latency, error rate, saturation
+- [ ] Health check endpoints for all services
+- [ ] Alerting configured for critical paths
+
+### 7. Data Architecture
+
+- [ ] Data ownership is clearly assigned
+- [ ] Database selection matches access patterns
+- [ ] Indexing strategy documented
+- [ ] Data retention and cleanup policies defined
+
+---
+
+## Architecture Review Report Template
+
+```markdown
+## System: [Name]
+
+### Architecture Diagram
+[Link or description]
+
+### Key Decisions
+
+| Decision | Rationale | Alternative Considered | Decision Date |
+|----------|-----------|----------------------|---------------|
+| | | | |
+
+### Module Inventory
+
+| Module | Responsibility | Dependencies | Owner |
+|--------|--------------|--------------|--------|
+| | | | |
+
+### Risk Register
+
+| Risk | Likelihood | Impact | Mitigation |
+|------|-----------|--------|------------|
+| | | | |
+
+### Open Questions
+
+1. [Question]
+```
+
+---
+
+## Anti-Patterns (Never Do These)
+
+- ❌ Don't build a "general-purpose" platform before understanding real requirements
+- ❌ Don't use the same database for OLTP and OLAP workloads without separation
+- ❌ Don't make every service call synchronous — use async where appropriate
+- ❌ Don't hardcode configuration values — use config management
+- ❌ Don't skip architecture review for "small" features — small features have big consequences

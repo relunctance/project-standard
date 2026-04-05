@@ -1,99 +1,67 @@
-# 质量标准
+# Quality Standards
 
-## 质量目标
+> Quality is not a phase — it's a continuous practice.
 
-| 指标 | 目标 | 警告线 |
-|------|------|--------|
-| 测试覆盖率 | ≥ 80% | < 75% |
-| 缺陷修复及时率 | ≥ 95% | < 90% |
-| 回归测试通过率 | ≥ 98% | < 95% |
-| 上线后缺陷密度 | < 0.5%/月 | > 1%/月 |
+---
 
-## 缺陷等级
+## Test Standards
 
-| 等级 | 定义 | 修复时限 |
-|------|------|----------|
-| P0 | 核心功能不可用，数据错误 | 4h |
-| P1 | 重要功能异常，影响主要流程 | 24h |
-| P2 | 次要功能异常，有替代方案 | 72h |
-| P3 | 体验问题，不影响使用 | 2周 |
+### Test Layering
 
-## 产品指标
+| Layer | Target | Description |
+|-------|--------|-------------|
+| **Unit** | 70% | Core business logic, pure functions, data transformations |
+| **Integration** | 20% | Cross-module interactions, database reads/writes, API calls |
+| **E2E** | 10% | Critical user journeys, happy path, key business flows |
 
-> 每个产品都应该有可量化的指标体系。
+### Coverage Requirements
 
-### 指标层级
+| Module Type | Coverage Required |
+|------------|-----------------|
+| Core logic (Logic/Service) | **100%** |
+| Data access (Dao/Repository) | **100%** |
+| Utility/Helpers | 90% |
+| Controllers/API routes | 80% |
+| **Overall project** | ≥ 80% |
 
-| 类型 | 说明 | 示例 |
-|------|------|------|
-| **北极星指标** | 唯一核心指标，衡量产品成功的最重要指标 | DAU、留存率、订单量 |
-| **辅助指标** | 支持北极星的 2-3 个指标 | 新用户数、转化率、客单价 |
+**Coverage is measured on source code directories only.** Excluded: vendor/, migrations/, config/, routes/, bootstrap/, storage/.
 
-### 领先指标 vs 滞后指标
+### Core Test Scenarios
 
-- **领先指标**：早期信号，可以提前干预（如注册率、首次使用完成率）
-- **滞后指标**：结果指标，滞后发生（如流失率、投诉量）
-- 优先关注领先指标，不要等滞后指标变差才行动
+| Scenario | Type | Why It Matters |
+|----------|------|----------------|
+| Parameter validation (boundary values) | Unit | Catches invalid input handling |
+| Transaction rollback on exception | Unit | Ensures data consistency |
+| Idempotency (repeat = same result) | Unit | Safe to retry |
+| State change chains | Unit | Business rules work correctly |
+| API auth (unauthenticated/no-permission) | Integration | Security |
+| API pagination/filtering | Integration | Usability |
+| Cross-module business flow | Integration | Integration correctness |
+| Core user journey | E2E | Delivers user value |
 
-### 指标使用原则
+## Defect Standards
 
-- 仪表盘应该引发问题，不只是展示数字
-- 虚荣指标感觉良好，但不驱动决策
-- 数据优于直觉：A/B 测试当有数据时，不凭直觉拍板
-- 上线前定义成功标准，不要上线后再定
+### Defect Severity
 
-### 发布检查项
+| Severity | Definition | Resolution SLA |
+|----------|------------|---------------|
+| 🔴 **P0** | Core feature unavailable, data corruption | 4 hours |
+| 🟠 **P1** | Major feature broken, major flow blocked | 24 hours |
+| 🟡 **P2** | Minor feature broken, workaround exists | 72 hours |
+| 🟢 **P3** | Cosmetic issue, no functional impact | 2 weeks |
 
-- [ ] 软启动（先小规模验证再全量）
-- [ ] 回滚计划（发布前确认如何回退）
-- [ ] 跨团队 checklist：文档、支持、市场
-- [ ] 发布复盘：什么有效，什么无效
+### Defect Escape Rate
 
-## 测试标准
+- Target: < 5% of defects escape to production
+- Track: P0/P1 escapes vs total found in QA
 
-### 测试分层
+## Release Quality Gates
 
-| 层级 | 占比 | 说明 |
-|------|------|------|
-| **Unit 单元测试** | 70% | 核心逻辑、工具函数、数据转换 |
-| **Integration 集成测试** | 20% | 跨模块交互、数据库读写、API 集成 |
-| **E2E 端到端测试** | 10% | 核心用户路径、关键业务流程 |
+All must pass before release:
 
-### 覆盖率要求
-
-| 模块类型 | 覆盖率门槛 |
-|----------|-----------|
-| 核心业务逻辑（Logic / Service） | **100%** |
-| 数据访问层（Dao / Repository） | **100%** |
-| 工具类 / Helper | 90% |
-| 控制器 / API | 80% |
-| 整体项目 | ≥ 80% |
-
-**覆盖率计算口径：** 源码目录下的代码文件全部计入。不计入：`vendor/`、`migrations/`、`config/`、`routes/`、`storage/`、`bootstrap/`。
-
-### 测试通过标准
-
-- 单元测试：≥ 95%
-- 集成测试：≥ 90%
-- 系统测试：100%
-- 回归测试：≥ 98%
-
-### 核心测试场景清单
-
-| 场景 | 测试类型 |
-|------|---------|
-| 业务逻辑参数校验（边界值） | Unit |
-| 事务回滚（异常时数据一致性） | Unit |
-| 重复操作拦截（幂等性） | Unit |
-| 状态变更链路 | Unit |
-| API 鉴权（未登录/无权限） | Integration |
-| API 分页/筛选/排序 | Integration |
-| 跨模块业务流程 | Integration |
-| 核心用户路径 | E2E |
-
-### 上线质量门禁
-
-- [ ] 所有 P0/P1 缺陷已修复
-- [ ] 核心功能回归通过
-- [ ] 性能测试达标
-- [ ] 安全扫描通过
+- [ ] All P0/P1 defects are resolved
+- [ ] Core functionality regression tests pass
+- [ ] Performance tests meet SLA (p95 < Xms)
+- [ ] Security scan shows no Critical/High vulnerabilities
+- [ ] Code coverage meets minimum threshold
+- [ ] Pending tech debt items are documented

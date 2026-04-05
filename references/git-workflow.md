@@ -1,91 +1,94 @@
-# Git 协作规范
+# Git Collaboration Standards
 
-## 分支策略
+> Good git practice enables team collaboration and traceability.
+
+---
+
+## Branching Strategy
 
 ```
-main          ─────────────────────────●────── (生产)
+main          ───────────────────────────────●──────
                           release/v1.0
-release/v1.0  ───────●──────●──────●──────
+release/v1.0  ───────●──────●──────●──────●
                     ↑       ↑       ↑
                  feature  feature  bugfix
 feature/xxx  ───────●──────
 ```
 
-## 分支规则
-
-| 分支 | 命名格式 | 保护规则 | 合并到 |
-|------|----------|----------|--------|
-| main | - | ✅ 禁止直接推送 | - |
+| Branch | Naming | Protected | Merge To |
+|--------|--------|---------|---------|
+| main | - | ✅ No direct push | - |
 | release/* | release/v1.0.0 | ✅ PR Required | main |
-| feature/* | feature/<ticket>-简短描述 | ✅ PR Required | release |
-| bugfix/* | bugfix/<ticket>-问题描述 | ✅ PR Required | release |
-| hotfix/* | hotfix/<ticket>-问题描述 | ✅ PR Required | main + release |
+| feature/* | feature/<ticket>-short-desc | ✅ PR Required | release |
+| bugfix/* | bugfix/<ticket>-desc | ✅ PR Required | release |
+| hotfix/* | hotfix/<ticket>-desc | ✅ PR Required | main + release |
 
-## 提交信息（Conventional Commits）
-
-```
-<type>(<scope>): <简短描述>
-
-[可选的正文，说明改了什么、为什么改]
-
-[可选的底注，如 Closes #ticket]
-```
-
-### type 类型
-
-| type | 说明 | 使用场景 |
-|------|------|----------|
-| feat | 新功能 | 新增功能 |
-| fix | 缺陷修复 | bug 修复 |
-| docs | 文档更新 | README、注释、文档 |
-| style | 代码格式 | 缩进、空格、换行（不影响功能） |
-| refactor | 重构 | 既有功能重构，无关 bug 修复 |
-| test | 测试相关 | 新增测试、修改测试 |
-| chore | 构建/工具 | 构建脚本、CI 配置、依赖更新 |
-| perf | 性能优化 | 提升性能 |
-| ci | CI 配置 | GitHub Actions、CI 脚本 |
-
-### 示例
+## Commit Message Format (Conventional Commits)
 
 ```
-feat(order): 添加订单创建接口
+<type>(<scope>): <short description>
 
-- 支持手机号+验证码登录
-- 支持第三方微信登录
-- 登录态 7 天有效
+[optional body explaining what changed and why]
+
+[optional footer: Closes #ticket]
+```
+
+### Type Reference
+
+| Type | When to Use |
+|------|------------|
+| feat | New feature |
+| fix | Bug fix |
+| docs | Documentation only |
+| style | Formatting, whitespace (no logic change) |
+| refactor | Code restructure without behavior change |
+| test | Adding or updating tests |
+| chore | Build scripts, CI, dependencies |
+| perf | Performance improvements |
+| ci | CI configuration |
+
+### Examples
+
+```
+feat(order): add order creation endpoint
+
+- Support phone + SMS login
+- Support WeChat third-party login
+- Login session valid for 7 days
 
 Closes #123
 ```
 
 ```
-fix(payment): 修复支付回调签名验证失败
+fix(payment): fix signature verification failure
 
-回调地址被截断导致签名不匹配，改为使用完整 URL。
+Callback URL was truncated causing signature mismatch.
+Changed to use full URL.
 
 Closes #456
 ```
 
-## PR 规范
+## PR Standards
 
-- **PR 标题**：`[<ticket>] <type>: <简短描述>`，如 `[ORD-123] feat: 实现订单创建`
-- **PR 描述必须包含**：测试情况、影响范围、是否影响多端
-- **Code Review**：至少 1 人 approve 才能合并
-- **禁止大 PR**：单个 PR 超过 400 行需拆分
-- **PR 关联**：通过 `Closes #ticket` 或 `Fixes #ticket` 关联 issue
+- **Title**: `[<ticket>] <type>: <short description>` — e.g., `[ORD-123] feat: implement order creation`
+- **Description**: Must include test coverage, scope of change, multi-endpoint impact
+- **Review**: At least 1 approval required before merge
+- **Size**: No PRs > 400 lines — break into smaller PRs
+- **Linked**: Use `Closes #ticket` or `Fixes #ticket` to link issues
 
-## 版本规范
+## Version Convention
 
 ```
 v<major>.<minor>.<patch>
-  major：Breaking Change（不兼容的 API 变更）
-  minor：新功能（向后兼容）
-  patch：Bug 修复
+  major: Breaking Change (incompatible API change)
+  minor: New feature (backward compatible)
+  patch: Bug fix (backward compatible)
 ```
 
-## Git 安全红线
+## Security Hard Rules
 
-- ❌ 禁止向 main 分支直接推送
-- ❌ 禁止在代码中硬编码 secrets（Token、密钥、密码）
-- ❌ 禁止提交 `node_modules/`、`vendor/`、`__pycache__/` 等依赖目录
-- ❌ 禁止提交本地环境配置文件（`.env.local`、`.env.development`）
-- ❌ 禁止提交包含真实数据的测试/种子文件
+- ❌ Never push directly to main
+- ❌ Never commit secrets (tokens, keys, passwords)
+- ❌ Never commit node_modules/, vendor/, __pycache__/
+- ❌ Never commit local env files (.env.local, .env.development)
+- ❌ Never commit real data in test/seed files

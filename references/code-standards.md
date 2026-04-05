@@ -1,110 +1,70 @@
-# 代码规范
+# Code Standards
 
-## Git 提交规范
+> Code is read more than written. Make it readable.
 
-### 提交信息格式
+---
 
-```
-<类型>: <简短描述>
+## Code Style
 
-[可选的正文]
+- **Indentation**: 4 spaces (no tabs)
+- **Line length**: ≤ 120 characters
+- **Naming**: Semantic and consistent (camelCase/snake_case follows language convention)
+- **Function length**: ≤ 50 lines (split longer functions)
+- **File length**: ≤ 500 lines (split into multiple files)
 
-[可选的页脚]
-```
+## Naming Conventions (Cross-Language)
 
-### 类型
+| Object | Convention | Example |
+|--------|-----------|---------|
+| Class name | PascalCase | `OrderController`, `UserService` |
+| Method/function | camelCase | `getList`, `createOrder` |
+| Variable | camelCase | `$userId`, `orderList` |
+| File | Matches class name | `OrderController.py` |
+| Database table | snake_case, plural | `orders`, `order_items` |
+| Database column | snake_case | `user_id`, `created_at` |
+| API path | kebab-case | `/api/v1/user-profile` |
+| Config key | snake_case | `max_retry_count` |
+| Constant | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT` |
 
-| 类型 | 说明 |
-|------|------|
-| feat | 新功能 |
-| fix | 缺陷修复 |
-| docs | 文档更新 |
-| style | 代码格式（不影响功能） |
-| refactor | 重构 |
-| test | 测试相关 |
-| chore | 构建/工具相关 |
+### Language-Specific
 
-### 示例
+**Python:**
+- Classes: PascalCase
+- Functions/variables: snake_case
+- Private: `_prefix`
+- File: snake_case.py
 
-```
-feat: 添加用户登录功能
+**JavaScript/TypeScript:**
+- Classes: PascalCase
+- Functions/variables: camelCase
+- Constants: UPPER_SNAKE_CASE
+- Files: camelCase.ts or PascalCase.ts (for components)
 
-- 支持手机号+验证码登录
-- 支持第三方微信登录
-- 登录态 7 天有效
+**Go:**
+- Structs: PascalCase
+- Functions/variables: camelCase
+- Packages: lowercase, short
+- Files: snake_case.go
 
-Closes #123
-```
+**PHP:**
+- Classes: PascalCase
+- Methods/variables: camelCase
+- Files: PascalCase.php
 
-## 代码审查标准
+## Unit Testing Standards
 
-### 必须检查
+- **Coverage**: ≥ 80% overall, ≥ 95% for core modules
+- **Naming**: `test_<feature>_<scenario>`
+- **Structure**: Arrange → Act → Assert
+- **Isolation**: Each test is independent (no shared state)
 
-- [ ] 代码逻辑正确
-- [ ] 有单元测试
-- [ ] 无安全漏洞
-- [ ] 符合命名规范
-- [ ] 注释清晰
+## Code Review Checklist
 
-### 审查 Checklist
-
-| 维度 | 检查项 |
-|------|--------|
-| 正确性 | 逻辑正确、边界处理 |
-| 性能 | 无 N+1、无大循环 |
-| 安全 | 注入防护、鉴权 |
-| 可读性 | 命名清晰、函数短 |
-| 可维护性 | 解耦、模块化 |
-
-## 代码风格
-
-- 缩进：4 空格
-- 行长度：≤ 120
-- 命名：语义化，驼峰/下划线统一
-- 函数长度：≤ 50 行
-
-## 命名规范（跨语言）
-
-| 对象 | 规范 | 示例 |
-|------|------|------|
-| 类名 | PascalCase | `OrderController`, `UserService`, `ProductModel` |
-| 方法名 / 函数名 | camelCase | `getList`, `createOrder`, `findById` |
-| 变量名 | camelCase | `$userId`, `$orderList`, `isActive` |
-| 文件名 | 与类名一致 | `OrderController.php`, `user_service.py` |
-| 数据库表 | snake_case 复数 | `orders`, `order_items`, `user_profiles` |
-| 数据库字段 | snake_case | `user_id`, `created_at`, `is_deleted` |
-| API 路径 | kebab-case | `/api/v1/user-profile`, `/order-items` |
-| 配置项 | snake_case | `max_retry_count`, `cache_ttl` |
-| 常量 | UPPER_SNAKE_CASE | `MAX_RETRY_COUNT`, `DEFAULT_PAGE_SIZE` |
-
-### 各语言建议
-
-**Python：**
-- 类名：PascalCase
-- 函数/变量：snake_case
-- 私有属性：`_<name>`
-- 文件名：snake_case.py
-
-**JavaScript/TypeScript：**
-- 类名：PascalCase
-- 函数/变量：camelCase
-- 常量：UPPER_SNAKE_CASE
-- 文件名：camelCase.ts 或 PascalCase.ts（组件）
-
-**PHP：**
-- 类名：PascalCase
-- 方法/变量：camelCase
-- 文件名：PascalCase.php
-
-**Go：**
-- 结构体：PascalCase
-- 函数/变量：camelCase
-- 包名：全小写，简单词
-- 文件名：snake_case.go
-
-## 单元测试标准
-
-- 覆盖率：≥ 80%
-- 核心模块：≥ 95%
-- 关键路径：100%
-- 测试用例命名：test_功能_场景
+- [ ] No duplicate code (DRY principle)
+- [ ] No magic numbers or strings (extract to constants)
+- [ ] Functions do one thing (single responsibility)
+- [ ] Error handling is explicit (no swallowed exceptions)
+- [ ] No security issues (injection, hardcoded secrets)
+- [ ] Tests cover the happy path and key edge cases
+- [ ] No commented-out code (git history preserves it)
+- [ ] Naming is self-documenting (code reads like prose)

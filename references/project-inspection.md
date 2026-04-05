@@ -1,176 +1,67 @@
-# 项目巡检标准
+# Project Inspection Standards
 
-> **四视角巡检框架**：用户 → 产品 → 项目 → 技术。
+> **Core Question: Is this project being managed and maintained well?**
 
----
-
-## 四视角概览
-
-| 视角 | 核心问题 | 详细标准 |
-|------|---------|---------|
-| 👤 用户 | 用起来顺手吗？ | [user/user-perspective.md](user/user-perspective.md) |
-| 📦 产品 | 说到做到了吗？ | [product-requirements.md](product-requirements.md) |
-| 🏗 项目 | 运作方式健康吗？ | 本文档 |
-| ⚙️ 技术 | 代码本身健康吗？ | [code-standards.md](code-standards.md) |
+A project can have great code and great features, but poor management leads to rot over time.
 
 ---
 
-## 一、用户视角巡检
+## 1. Learnings Loop
 
-详见：[user/user-perspective.md](user/user-perspective.md)
+- [ ] Previous inspection findings are tracked (not forgotten)
+- [ ] Same mistakes are not repeated (check learnings history)
+- [ ] Feedback from rejections is incorporated into future decisions
+- [ ] Good decisions are also recorded (why something worked)
 
-**核心问题**：这个工具用起来顺手吗？
+**Questions to ask**:
+- "What did the last inspection find? Was it fixed?"
+- "Has this type of issue appeared before? How many times?"
+- "What did the owner reject? Why?"
 
-### 快速检查清单
+## 2. Inspection Rhythm
 
-- [ ] CLI 参数设计直观，--help 清晰
-- [ ] 新人 3 步以内能跑起来
-- [ ] 错误提示说人话，有修复建议
-- [ ] 失败有回滚，不留半成品状态
-- [ ] 核心操作 3 步以内完成
+- [ ] There is a regular inspection schedule (not "when we remember")
+- [ ] The schedule is enforced (automated if possible)
+- [ ] Results are compared to previous rounds (trend tracking)
+- [ ] Auto-evolve or equivalent tool is configured and running
 
----
+**Questions to ask**:
+- "When was the last inspection? Is there a pattern?"
+- "Is the schedule document somewhere?"
 
-## 二、产品视角巡检
+## 3. Configuration Rationality
 
-详见：[product-requirements.md](product-requirements.md)
+- [ ] No over-engineering (too many config options, unnecessary layers)
+- [ ] No under-engineering (missing essential configurations)
+- [ ] Configuration is documented (what each option does)
+- [ ] Sensitive config is not committed to git (uses env vars or secrets manager)
 
-**核心问题**：README/SKILL.md 承诺的功能，实际做到了吗？
+**Questions to ask**:
+- "Are there configs that nobody understands?"
+- "Are there configs that are always set to default?"
 
-### 快速检查清单
+## 4. Dependency Health
 
-- [ ] README 承诺的功能 ≥ 80% 已实现
-- [ ] 文档里 ❌ 标记的痛点 ≤ 2 个未解决
-- [ ] SKILL.md 的激活关键词和实际功能匹配
-- [ ] 示例代码能正常运行
+- [ ] Dependencies are not outdated (check for known old versions)
+- [ ] No known security vulnerabilities (run security audit)
+- [ ] No unnecessary dependencies (bloat from "just in case")
+- [ ] Dependency tree is understood (no surprise transitive dependencies)
 
----
+**Questions to ask**:
+- "When were dependencies last updated?"
+- "Are there any known CVEs?"
+- "Are there unused dependencies?"
 
-## 三、项目视角巡检
+## 5. Git Practices
 
-**核心问题**：项目的运作方式健康吗？
+- [ ] Commit messages are meaningful (not "fix" or "update")
+- [ ] No giant PRs (break up changes >400 lines)
+- [ ] Version tags exist for releases (v1.0.0 format)
+- [ ] No committed secrets (run secret scanning)
 
-### 3.1 learnings 闭环
+## 6. Documentation Health
 
-| 检查项 | 标准 | 当前状态 |
-|--------|------|----------|
-| learnings 历史有记录 | ≥ 5 条记录 | |
-| learnings 影响下次巡检 | 上次拒绝的本次有标记 | |
-| 没有反复被拒绝的同类问题 | 同一原因拒绝 ≤ 2 次 | |
-
-### 3.2 巡检节奏
-
-| 检查项 | 标准 | 当前状态 |
-|--------|------|----------|
-| 巡检有固定周期 | 周巡检或双周巡检 | |
-| 巡检结果有跟踪 | 上次发现本次有跟进 | |
-| 迭代有记录 | changelog 或 commit 历史 | |
-
-### 3.3 配置合理性
-
-| 检查项 | 标准 | 当前状态 |
-|--------|------|----------|
-| 配置项有文档 | --help 或 README 说明 | |
-| 默认值合理 | 不需要调参就能跑起来 | |
-| 敏感配置不硬编码 | API key 等在环境变量或配置文件 | |
-
-### 3.4 依赖管理
-
-| 检查项 | 标准 | 当前状态 |
-|--------|------|----------|
-| 依赖版本固定 | requirements.txt 或 package.json 锁定版本 | |
-| 无高危漏洞 | 依赖无已知 CVE | |
-| 依赖不过度 | 核心功能依赖 ≤ 5 个主要包 | |
-
----
-
-## 四、技术视角巡检
-
-详见：[code-standards.md](code-standards.md)
-
-**核心问题**：代码本身健康吗？
-
-### 快速检查清单
-
-- [ ] 无重复代码（>3 处相同逻辑）
-- [ ] 函数长度合理（单个函数 ≤ 100 行）
-- [ ] 有测试（核心逻辑有测试覆盖）
-- [ ] 无硬编码的秘密（API key 等在环境变量）
-- [ ] 依赖无已知安全漏洞
-
----
-
-## 巡检输出模板
-
-```markdown
-# 项目巡检报告 - {项目名} - {日期}
-
-## 巡检概要
-- 项目类型：{Skill / CLI / 库 / Web / 通用}
-- 巡检人：{name}
-- 巡检周期：{第X周 / 里程碑 / 日常}
-
----
-
-## 👤 用户视角
-### 评分：{优秀/良好/及格/不及格}
-### 良好项
-- ...
-### 需改进项
-| 问题 | 严重程度 | 改进建议 |
-|------|----------|----------|
-| ... | 高/中/低 | ... |
-
----
-
-## 📦 产品视角
-### 评分：{优秀/良好/及格/不及格}
-### 良好项
-- ...
-### 需改进项
-| 问题 | 严重程度 | 改进建议 |
-|------|----------|----------|
-| ... | 高/中/低 | ... |
-
----
-
-## 🏗 项目视角
-### 评分：{优秀/良好/及格/不及格}
-### 良好项
-- ...
-### 需改进项
-| 问题 | 严重程度 | 改进建议 |
-|------|----------|----------|
-| ... | 高/中/低 | ... |
-
----
-
-## ⚙️ 技术视角
-### 评分：{优秀/良好/及格/不及格}
-### 良好项
-- ...
-### 需改进项
-| 问题 | 严重程度 | 改进建议 |
-|------|----------|----------|
-| ... | 高/中/低 | ... |
-
----
-
-## 总体评分
-
-| 视角 | 权重 | 得分 |
-|------|------|------|
-| 用户 | 30% | |
-| 产品 | 30% | |
-| 项目 | 20% | |
-| 技术 | 20% | |
-| **加权总分** | | |
-
----
-
-## 下次巡检行动项
-
-1. [紧急]
-2. [重要]
-3. [可选]
-```
+- [ ] Documentation is updated when code changes
+- [ ] CHANGELOG exists for user-facing projects
+- [ ] Architecture decisions are documented (ADRs or equivalent)
+- [ ] Onboarding docs exist for new contributors

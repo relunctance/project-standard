@@ -1,91 +1,75 @@
-# 需求标准
+# Product Requirements Standards
 
-## 需求撰写标准
+> **Core Question: Does this product deliver what it promises?**
 
-### 需求文档结构
+Product perspective focuses on **value alignment** — does the product do what it claims, for whom it claims to do it for?
 
+---
+
+## 1. README Promises vs Reality
+
+- [ ] Every feature claimed in README is actually implemented
+- [ ] Every feature marked ✅ in docs is truly complete (not "works mostly")
+- [ ] Every feature marked ❌ is acknowledged and has a plan
+- [ ] Breaking changes are documented with migration path
+- [ ] Version history shows meaningful changes
+
+**Check**: Read the README as a new user. Does the product do what it says?
+
+## 2. Pain Points
+
+- [ ] Documented pain points (❌ markers) are actively being worked on
+- [ ] No pain point is older than 2 quarters without either resolution or updated status
+- [ ] New pain points discovered during use are added to the tracking list
+- [ ] Resolution of a pain point is celebrated and marked ✅
+
+## 3. Feature Completeness
+
+| Completeness Check | Questions |
+|-------------------|-----------|
+| Core features | Do the top 3 stated use cases actually work end-to-end? |
+| Edge cases | Are obvious edge cases handled? (empty input, max load, partial failure) |
+| Error states | Does the product fail gracefully with clear messages? |
+| Completeness | Is this feature complete or "MVP" that was never finished? |
+
+## 4. Documentation Consistency
+
+- [ ] README usage examples are runnable (not pseudo-code)
+- [ ] API documentation matches actual behavior
+- [ ] Installation/setup steps work as documented
+- [ ] Screenshots/animations are current (not outdated UIs)
+
+## 5. Missing Features
+
+Common missing features that should be considered:
+
+| Category | Check |
+|----------|-------|
+| Discoverability | Can new users find key features without asking? |
+| Onboarding | Is there a "getting started" path? |
+| Edge cases | Are error states documented? |
+| API completeness | Are all CRUD operations supported? |
+| Integrations | Can it connect to the systems users actually use? |
+
+---
+
+## Output Template
+
+```markdown
+## 📦 Product Perspective Results
+
+### Overall Rating: [ Excellent / Good / Acceptable / Poor ]
+
+### Promise vs Reality
+| Promised | Delivered | Gap |
+|----------|-----------|-----|
+| | | |
+
+### Pain Points Status
+| Pain Point | Age | Status | Owner |
+|------------|-----|--------|-------|
+| | | | |
+
+### Priority Actions
+1. ...
 ```
-## 背景
-- 业务问题是什么
-- 受影响用户
-
-## 目标
-- 量化目标（尽量用数字）
-
-## 用户故事
-As a [用户角色]
-I want [功能]
-So that [价值]
-
-## 验收标准
-- [ ] 标准1
-- [ ] 标准2
-
-## 边界条件
-- 异常情况1
-- 异常情况2
-
-## 依赖项
-- 依赖方 | 依赖内容 | 预计完成时间
-```
-
-## 需求分级
-
-| 级别 | 定义 | 交付要求 |
-|------|------|----------|
-| P0 | 核心功能，影响主流程 | 必须按时交付 |
-| P1 | 重要功能，影响效率 | 尽量交付 |
-| P2 | 优化功能，体验提升 | 尽量交付 |
-
-## 需求优先级原则
-
-> 来自 Product Manager 实践。
-
-### 决策框架：Impact vs Effort
-
-- **Impact（影响）**：这个功能能带来多少价值（用户量、转化率、收入等）
-- **Effort（成本）**：实现这个功能需要多少工作量（人天、复杂度）
-
-Impact vs Effort 是起点，不是答案。最终决策需要综合考虑。
-
-### 栈排原则
-
-- 只能说一个功能是 P1，不能说所有功能都是 P1
-- 「所有都是 P1」等于「没有优先级」
-- 定期重新审视优先级，季度至少一次
-
-### 紧急 ≠ 重要
-
-- 干系人的紧急程度 ≠ 实际优先级
-- 区分「谁在推动」和「真正重要」
-- 学会对紧急请求说「我们会评估后排期」
-
-### 用户故事原则
-
-- **who**（谁）、**what**（做什么）、**why**（为什么）— 不写如何实现
-- 验收标准定义「完成」— 模糊导致返工
-- 边界情况前置处理 — 不在 QA 阶段才发现
-- 范围蔓延是敌人 — 现在足够好优于永远完美
-
-### 产品发现原则
-
-- **问题验证先于方案验证** — 确认是否在解决正确的问题
-- 每周和用户聊 — 不是只在项目启动时
-- 观察行为，不只是收集意见 — 用户说的和做的往往不同
-- Jobs to be Done：用户想完成什么任务？
-- 竞品展示可能性，不是让你抄的
-
-## 需求澄清检查
-
-- [ ] 角色：谁会用这个功能
-- [ ] 场景：在什么情况下使用
-- [ ] 目标：解决什么问题
-- [ ] 验收：如何判断功能完成
-- [ ] 异常：边界条件和异常如何处理
-
-## 需求变更标准
-
-1. 变更必须有书面记录
-2. P0 变更需项目负责人审批
-3. 变更后更新燃尽图
-4. 变更影响及时同步相关方
