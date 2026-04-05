@@ -1,27 +1,56 @@
-# 技术选型标准
+# Technology Selection Standards
 
-## 选型评估维度
+> The best technology is the one your team can actually use.
 
-| 维度 | 权重 | 说明 |
-|------|------|------|
-| 功能匹配 | 25% | 是否满足需求 |
-| 学习成本 | 20% | 团队掌握难度 |
-| 社区活跃度 | 15% | 生态是否成熟 |
-| 稳定性 | 20% | 生产验证 |
-| 扩展性 | 10% | 未来扩展能力 |
-| 成本 | 10% | 采购/运维成本 |
+---
 
-## 选型决策流程
+## Technology Selection Checklist
 
-1. 调研备选方案（2-3个）
-2. 技术验证（POC）
-3. 团队评审
-4. 负责人审批
-5. 试点应用
-6. 全量推广
+### Must Answer Before Selecting
 
-## 禁止使用
+| Question | Why It Matters |
+|----------|---------------|
+| What problem does this solve? | Avoid solving the wrong problem |
+| What happens if we get it wrong? | Reversibility matters |
+| Does our team have the skills? | No skills = slow delivery |
+| What's the community like? | Active = maintained, Dead = risky |
+| What's the license? | Legal risk |
+| What's the operational burden? | Someone has to run it |
 
-- 无 LTS 版本的框架
-- 社区已停止维护的库
-- 有已知高危漏洞的组件
+### Build vs. Buy vs. Open Source
+
+| Option | When to Choose |
+|--------|---------------|
+| **Build** | Competitive advantage, core to business, need full control |
+| **Buy** | Not core to business, faster time-to-market, vendor-supported |
+| **Open Source** | No competitive advantage needed, team can operate |
+
+## Evaluation Dimensions
+
+| Dimension | Questions |
+|----------|----------|
+| **Fit** | Does it solve the actual problem? |
+| **Capability** | Does it scale? Is it performant enough? |
+| **Team** | Can we hire/train for it? |
+| **Risk** | What if the maintainers quit? What if it breaks? |
+| **Cost** | License + operational + migration cost |
+| **Timeline** | How long to first working feature? |
+
+## Red Flags (Don't Use)
+
+- ❌ Abandoned project (last commit > 1 year ago)
+- ❌ No documentation
+- ❌ No community / no response in issues
+- ❌ Known security vulnerabilities unfixed
+- ❌ Requires deep expertise to operate with no hiring market
+- ❌ Viral license (AGPL, CC) that conflicts with your product
+
+## PoC Checklist
+
+Before full adoption, run a PoC:
+
+- [ ] Solve a real problem (not a toy example)
+- [ ] Involve the team who will maintain it
+- [ ] Measure actual performance under realistic load
+- [ ] Estimate total cost of ownership (not just license)
+- [ ] Document the decision process

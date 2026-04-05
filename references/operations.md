@@ -1,34 +1,66 @@
-# 运维标准
+# Operations Standards
 
-## 监控告警标准
+> Operations is where good architecture meets reality.
 
-### 核心指标
+---
 
-| 指标 | 告警阈值 | 恢复阈值 |
-|------|----------|----------|
-| CPU 使用率 | > 80% | < 70% |
-| 内存使用率 | > 85% | < 75% |
-| 磁盘使用率 | > 80% | < 70% |
-| 错误率 | > 0.5% | < 0.3% |
-| 响应时间 P99 | > 1s | < 800ms |
+## Monitoring & Alerting Standards
 
-### 告警处理
+### The Four Golden Signals
 
-- P0：立即处理，电话通知
-- P1：30分钟内响应
-- P2：2小时内响应
-- P3：下一工作日
+| Signal | What to Measure | Alert When |
+|--------|----------------|-----------|
+| **Latency** | p50, p95, p99 response time | p95 > Xms |
+| **Traffic** | Requests per second, throughput | Sudden spikes/drops |
+| **Errors** | Error rate (5xx, exceptions) | Error rate > 1% |
+| **Saturation** | CPU, memory, disk, queue depth | > 80% |
 
-## 日志规范
+### Alerting Principles
 
-- 格式：JSON
-- 级别：DEBUG/INFO/WARN/ERROR
-- 保留：生产 7 天，测试 3 天
-- 禁止记录：密码、Token、敏感个人信息
+- **Every alert must have an owner** — who responds at 3am?
+- **Every alert must have a runbook** — step-by-step resolution
+- **No alert without action** — if you don't know what to do, don't alert
+- **Alert on symptoms, not causes** — "service is down" not "database CPU is high"
 
-## 变更管理
+## Deployment Standards
 
-- 变更申请：提前 1 个工作日
-- 变更审批：P0 变更需 CTO 审批
-- 变更窗口：工作日 10:00-16:00
-- 变更记录：完整记录操作步骤
+- [ ] Zero-downtime deployment (blue-green or canary)
+- [ ] Rollback plan exists and tested
+- [ ] Deployment is automated (no manual steps)
+- [ ] Deployment frequency: at least weekly
+- [ ] Mean time to recovery (MTTR) < 1 hour
+- [ ] Change failure rate < 5%
+
+## On-Call Standards
+
+| Item | Standard |
+|------|----------|
+| Response time | P1 alert: 15 minutes |
+| Escalation | Unresponsive → team lead → on-call manager |
+| Handoff | Written shift handoff with open issues |
+| Compensation | Pay for on-call hours + incident response |
+| Blameless postmortem | After every P0/P1 incident |
+
+## Runbook Template
+
+```markdown
+# Service: <name>
+
+## Overview
+One-paragraph description of service and responsibility.
+
+## Architecture
+Link to architecture diagram.
+
+## Common Issues
+
+| Symptom | Diagnosis | Resolution |
+|---------|-----------|-----------|
+| High latency | Check database queries | Scale horizontally |
+
+## Emergency Contacts
+| Role | Name | Phone |
+|------|------|-------|
+| Primary | | |
+| Secondary | | |
+```

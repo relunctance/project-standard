@@ -1,41 +1,72 @@
-# 发布标准
+# Release Standards
 
-## 发布前检查
+> A release is not just a deploy — it's a promise to users.
 
-### 功能检查
+---
 
-- [ ] 测试用例 100% 通过
-- [ ] 核心流程回归通过
-- [ ] 性能测试达标
-- [ ] 兼容性测试通过
+## Pre-Release Checklist
 
-### 安全检查
+All must pass before release:
 
-- [ ] 安全扫描通过
-- [ ] 无敏感信息泄露
-- [ ] 配置审核通过
+- [ ] All P0/P1 defects resolved
+- [ ] Core functionality regression tests pass
+- [ ] Performance meets SLA (p95 < Xms)
+- [ ] Security scan: no Critical/High vulnerabilities
+- [ ] Code coverage meets minimum threshold
+- [ ] Changelog updated with meaningful entries
+- [ ] Rollback plan documented and tested
+- [ ] Support team notified of changes
+- [ ] Deprecation notices sent for breaking changes
 
-### 运维检查
+## Version Naming
 
-- [ ] 监控告警配置完成
-- [ ] 回滚方案准备完毕
-- [ ] 变更公告已发送
-- [ ] 值班人员已通知
+```
+v<major>.<minor>.<patch>
 
-## 发布流程
+  major: Breaking Change (incompatible API/behavior change)
+  minor: New Feature (backward compatible)
+  patch: Bug Fix (backward compatible)
+```
 
-1. **预发布验证**：灰度 5% → 30% → 100%
-2. **发布时间窗口**：工作日 10:00-16:00
-3. **发布观察期**：发布后 30 分钟监控
-4. **回滚标准**：错误率 > 1% 或响应时间 > 5s
+**Rules:**
+- Start at v0.1.0 for initial development
+- v1.0.0 only when API is stable
+- Patch for fixes, minor for features, major for breaking changes
+- Never change a released version number
 
-## 回滚标准
+## Semantic Versioning Quick Reference
 
-立即回滚：
-- P0 缺陷影响核心功能
-- 安全漏洞被利用
-- 数据损坏
+| Change | Version Bump | Example |
+|--------|-------------|---------|
+| Fix a bug | patch | v1.2.3 → v1.2.4 |
+| Add new feature | minor | v1.2.3 → v1.3.0 |
+| Breaking change | major | v1.2.3 → v2.0.0 |
 
-可观察后回滚：
-- 错误率上升超过阈值
-- 响应时间明显下降
+## Release Notes Template
+
+```markdown
+## v<version> (<date>)
+
+### Breaking Changes
+- [What changed and how to migrate]
+
+### New Features
+- [Feature 1]
+- [Feature 2]
+
+### Bug Fixes
+- [Fix 1]
+- [Fix 2]
+
+### Deprecations
+- [What to stop using and what to use instead]
+```
+
+## Hotfix Process
+
+1. Create branch from: main (emergency) or release branch (standard)
+2. Apply minimal fix
+3. Fast-track review (1-2 people)
+4. Deploy to production
+5. Merge back to main and all active release branches
+6. Document in changelog

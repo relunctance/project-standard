@@ -1,179 +1,155 @@
 ---
 name: project-standard
 description: |
-  四视角项目巡检标准库。适用于 auto-evolve 扫描任何项目时的标准参照。
-  当需要进行项目巡检、架构评审、需求对齐、代码审查，或调用 auto-evolve scan 时使用。
-  覆盖用户视角、产品视角、项目视角、技术视角的完整检查清单。
-  当用户提到「巡检」「项目标准」「检查项目」「评估项目」时使用。
+  The Four-Perspective Project Inspection Standard Library.
+  Use when: inspecting a project, architecture review, requirement alignment,
+  code review, or running auto-evolve scan.
+  Covers USER / PRODUCT / PROJECT / TECH perspectives with complete checklists.
+  Triggers when user says: "inspect project", "project standards", "evaluate project", "review quality".
 ---
 
 # project-standard
 
-**四视角项目巡检标准库** — auto-evolve 的评判标准参照。
+**The Four-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> 任何项目都能用四视角巡检：用户 → 产品 → 项目 → 技术。
-
----
-
-## 核心理念
-
-**四视角不是四个团队的工作，是同一个人审视项目的四个角度。**
-
-当你接到一个项目，无论是自己做的还是别人做的，都要从这四个视角过一遍：
-
-| 视角 | 问自己 | 例子 |
-|------|---------|------|
-| 👤 **用户** | 我用起来顺手吗 | CLI 直不直观、报错说不说人话 |
-| 📦 **产品** | 它说到做到了吗 | README 承诺的功能实现了多少 |
-| 🏗 **项目** | 运作方式健康吗 | learnings 有没有闭环、巡检有没有节奏 |
-| ⚙️ **技术** | 代码本身健康吗 | 重复代码、测试覆盖率、安全漏洞 |
-
-**优先级**：用户 > 产品 > 项目 > 技术
+> Any project, four lenses: User → Product → Project → Tech.
 
 ---
 
-## 四视角速查
+## Core Philosophy
 
-### 👤 用户视角
+**Four perspectives is not four teams' work — it's one person examining a project from four angles.**
 
-**核心问题：这个工具/产品用起来顺手吗？**
-
-| 维度 | 问什么 |
-|------|--------|
-| CLI/交互设计 | 参数名直观吗？默认值合理吗？help 清晰吗？ |
-| 学习门槛 | 新人上手要多久？文档够吗？ |
-| 错误提示 | 报错是说人话还是说机器话？ |
-| 容错性 | 某一步失败了会怎样？会丢数据吗？ |
-| 操作流程度 | 完成一个操作要几步？能更少吗？ |
-
-→ 详见：[references/user/user-perspective.md](references/user/user-perspective.md)
-
-### 📦 产品视角
-
-**核心问题：这个项目声称解决什么，实际做到了吗？**
-
-| 维度 | 问什么 |
-|------|--------|
-| README 承诺 | README 写的功能，实际做到了吗？ |
-| 痛点解决 | 文档里 ❌ 标记的痛点，哪些还没解决？ |
-| 功能完整性 | 声称的 feature 是完整实现还是半成品？ |
-| 文档一致性 | 文档和代码说的是同一件事吗？ |
-
-→ 详见：[references/product-requirements.md](references/product-requirements.md)
-
-### 🏗 项目视角
-
-**核心问题：这个项目的运作方式健康吗？**
-
-| 维度 | 问什么 |
-|------|--------|
-| learnings 闭环 | 上次发现的问题追踪了吗？learnings 有积累吗？ |
-| 巡检节奏 | 有没有稳定的巡检节奏还是想起来才扫？ |
-| 配置合理性 | 配置项是否合理？有无过度配置？ |
-| 依赖管理 | 依赖是否过多、过旧、有安全风险？ |
-
-→ 详见：[references/project-inspection.md](references/project-inspection.md)
-
-### ⚙️ 技术视角
-
-**核心问题：代码本身健康吗？**
-
-| 维度 | 问什么 |
-|------|--------|
-| 代码质量 | 重复代码、长函数、坏味道 |
-| 架构设计 | 模块间耦合是否合理？ |
-| 测试覆盖 | 核心逻辑有测试吗？ |
-| 性能安全 | 有无明显性能问题或安全漏洞？ |
-
-→ 详见：[references/code-standards.md](references/code-standards.md)
+| Perspective | Ask Yourself | Examples |
+|------------|--------------|---------|
+| 👤 **User** | Is it pleasant to use? | CLI design, error messages, learning curve |
+| 📦 **Product** | Does it deliver what it promises? | README promises vs reality, pain points |
+| 🏗 **Project** | Is it managed well? | Learnings loop, inspection rhythm |
+| ⚙️ **Tech** | Is the code healthy? | Duplicates, test coverage, security |
 
 ---
 
-## 项目分类系统 v2.0
+## Two-Level Project Taxonomy (v2.0)
 
-**两级分类**：业务形态（决定巡检重点）+ 技术栈（决定具体检查方式）。
+**Level 1: Business Form** determines *what to inspect*.
+**Level 2: Tech Stack** determines *how to inspect*.
 
-### Level 1 业务形态
+### Level 1 — Business Forms
 
-| 业务形态 | 说明 | 权重重点 |
-|----------|------|---------|
-| **前端应用** | Web / 移动 App / 桌面 App / 小程序 / 插件 | 用户 35% / 技术 25% |
-| **后端服务** | REST/gRPC API / 微服务 / CLI / 中间件 / DevOps | 技术 35% / 用户 25% |
-| **智能体/AI** | Skill / Agent / ML Pipeline / AI 服务 | 产品 30% / 用户 25% |
-| **基础设施** | IoT / 嵌入式 / 区块链 / 数据管道 | 技术 40% / 项目 25% |
-| **内容与文档** | SSG 文档站 / API 文档 / 静态博客 | 产品 35% / 用户 30% |
-| **通用项目** | 无法归入以上类型的项目 | 均等 25% 各视角 |
+| Form | Examples | Top Weights |
+|------|---------|-------------|
+| **Frontend** | Web / Mobile / Desktop / Plugin / Mini-app | User 35% / Tech 25% |
+| **Backend** | REST API / Microservice / CLI / DevOps / Middleware | Tech 35% / User 25% |
+| **AI/Agent** | Skill / Agent / ML Pipeline / AI Service | Product 30% / User 25% |
+| **Infrastructure** | IoT / Blockchain / Data Pipeline | Tech 40% / Project 25% |
+| **Content/Docs** | SSG / API Docs / Static Blog | Product 35% / User 30% |
+| **Generic** | Anything else | Equal 25% each |
 
-### Level 2 技术栈
+### Level 2 — Tech Stack
 
-技术栈不改变视角权重，但决定具体检查项（Python 类型提示 / Go 错误处理 / Rust 生命周期等）。
+Does not change perspective weights, but determines *specific check items* (Python typing / Go error handling / Rust lifetimes).
 
-→ 详见：[references/project-types.md](references/project-types.md)
+→ See: [references/project-types.md](references/project-types.md)
 
 ---
 
-## 与 auto-evolve 的配合
+## Four Perspectives Quick Reference
 
-auto-evolve 扫描项目时，会自动参照本 skill 的标准：
+### 👤 User Perspective
+**Core question: Is this tool pleasant to use?**
+
+| Dimension | Checks |
+|-----------|--------|
+| CLI/Interaction | Intuitive flags? Reasonable defaults? Clear help? |
+| Learning Curve | Quick start in 3 steps? Good examples? |
+| Error Messages | Explains what went wrong + how to fix? |
+| Fault Tolerance | Atomic operations? Rollback on failure? |
+| Workflow | ≤3 steps for core operations? |
+
+→ See: [references/user/user-perspective.md](references/user/user-perspective.md)
+
+### 📦 Product Perspective
+**Core question: Does it deliver what it promises?**
+
+| Dimension | Checks |
+|-----------|--------|
+| README vs Reality | All claimed features actually implemented? |
+| Pain Points | ❌-marked issues actively worked on? |
+| Feature Completeness | No half-baked features? |
+| Docs Consistency | Docs match code? |
+
+→ See: [references/product-requirements.md](references/product-requirements.md)
+
+### 🏗 Project Perspective
+**Core question: Is it managed well?**
+
+| Dimension | Checks |
+|-----------|--------|
+| Learnings Loop | Previous findings tracked? Same mistakes repeated? |
+| Inspection Rhythm | Regular schedule? Not "scan when we remember"? |
+| Config Rationality | No over/under-engineering? |
+| Dependency Health | No outdated deps? Known CVEs? |
+
+→ See: [references/project-inspection.md](references/project-inspection.md)
+
+### ⚙️ Tech Perspective
+**Core question: Is the code healthy?**
+
+| Dimension | Checks |
+|-----------|--------|
+| Code Quality | DRY? Short functions? No magic numbers? |
+| Architecture | Reasonable module coupling? |
+| Test Coverage | Core logic has tests? |
+| Performance/Security | No obvious bottlenecks or vulnerabilities? |
+
+→ See: [references/code-standards.md](references/code-standards.md)
+
+---
+
+## auto-evolve Integration
+
+auto-evolve loads this skill automatically as its evaluation engine:
 
 ```
 auto-evolve scan
     ↓
-判断项目类型（Skill / CLI / 库 / Web）
+Detect project type (Skill / CLI / Library / Web / ...)
     ↓
-四视角巡检 × 项目类型权重
+Apply perspective weights for this type
     ↓
-输出分组报告（按视角 + 按项目）
+Four-perspective inspection × reference docs
     ↓
-参照 project-standard reference 给出评判标准
+Output grouped report by perspective + priority
 ```
 
 ---
 
-## 快速使用
-
-### 作为巡检标准参照
-
-直接加载对应 reference 文件：
+## All Reference Docs
 
 ```
-references/user/user-perspective.md      → 用户视角检查清单
-references/product-requirements.md        → 产品视角检查清单
-references/project-inspection.md         → 项目视角检查清单
-references/code-standards.md             → 技术视角检查清单
-references/project-types.md             → 项目类型定义
-```
-
-### 作为 auto-evolve 的标准库
-
-auto-evolve 会自动加载本 skill 作为评判标准，无需额外配置。
-
----
-
-## 目录结构
-
-```
-project-standard/
-├── SKILL.md
-├── references/
-│   ├── user/
-│   │   └── user-perspective.md       ← 用户视角标准
-│   ├── product-requirements.md        ← 产品视角标准
-│   ├── project-inspection.md          ← 项目视角标准
-│   ├── project-types.md              ← 项目分类系统
-│   ├── code-standards.md              ← 技术视角标准
-│   ├── architecture.md               ← 架构设计标准
-│   ├── security.md                   ← 安全规范
-│   ├── metrics.md                    ← 指标体系
-│   └── inspection-template.md         ← 巡检报告模板
+references/
+├── user/
+│   └── user-perspective.md          ← User experience checklist
+├── product-requirements.md            ← Product promises vs reality
+├── project-inspection.md            ← Project health checklist
+├── project-types.md                ← Two-level taxonomy v2.0
+├── code-standards.md              ← Code quality + naming conventions
+├── architecture.md                 ← Architecture design + review template
+├── security.md                     ← Security checklist
+├── git-workflow.md                ← Git workflow + PR standards
+├── quality.md                     ← Test tiers + coverage requirements
+├── risk-management.md             ← Risk management + Pre-mortem
+├── product-design.md               ← Product design + Jobs anti-entropy
+├── metrics.md                     ← Product metrics system
+├── inspection-template.md          ← Inspection report template
 └── _meta.json
 ```
 
 ---
 
-## 核心原则
+## Core Principles
 
-1. **用户优先** — 用户体验是一切的前提，技术再好不好用也没意义
-2. **说到做到** — README 承诺的功能必须实现，文档必须与代码一致
-3. **持续改进** — 有巡检节奏，learnings 有闭环，不是想起来才扫
-4. **技术为用** — 技术选型和代码质量服务于产品目标，不是炫技
+1. **User First** — Bad UX means the product fails even if the tech is great
+2. **Say It, Do It** — README promises must be fulfilled, docs must match code
+3. **Continuous Improvement** — Regular inspection rhythm, learnings closed loop
+4. **Tech in Service** — Technology serves product goals, not the other way around

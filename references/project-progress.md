@@ -1,41 +1,82 @@
-# 进度管理标准
+# Project Progress Standards
 
-## 迭代管理
+> Progress is not about moving fast — it's about knowing where you are.
 
-### 迭代周期
+---
 
-- 标准周期：2 周
-- 紧急修复：随时插入
-- 变更窗口：每个迭代第一周
+## Progress Tracking Principles
 
-### 迭代流程
+| Principle | Description |
+|---------|-------------|
+| **Visible** | All stakeholders can see progress without asking |
+| **Measurable** | Objective criteria, not subjective feelings |
+| **Updated** | Updated at least weekly, ideally daily |
+| **Honest** | No sugar-coating bad news |
 
-1. **迭代计划会**：每个迭代第一天
-2. **每日站会**：每天同一时间
-3. **迭代评审**：迭代最后一天
-4. **迭代回顾**：迭代评审后
+## Progress Reporting Template
 
-## 进度跟踪
+```markdown
+## Project: [Name]
 
-### 燃尽图
+### Status: 🟢 On Track / 🟡 At Risk / 🔴 Blocked
 
-- 正常：曲线平滑下降
-- 异常：曲线平坦/上升
-- 风险阈值：剩余工作 > 计划 20%
+### Progress This Week
+- [ ] [What was accomplished]
+- [ ] [What was accomplished]
 
-### 里程碑
+### Blockers
+| Blocker | Impact | Owner | ETA |
+|---------|--------|-------|-----|
+| | | | |
 
-| 里程碑 | 交付物 | 容差 |
-|--------|--------|------|
-| 需求冻结 | 完整 PRD | 0 天 |
-| 设计冻结 | 设计稿 + 评审 | -3 天 |
-| 开发完成 | 代码提测 | -2 天 |
-| 发布上线 | 功能上线 | 0 天 |
+### Next Week Plan
+- [ ] [What will be done]
+- [ ] [What will be done]
 
-## 延期处理
+### Key Metrics
+| Metric | Target | Current | Status |
+|--------|--------|---------|--------|
+| | | | |
+```
 
-1. 分析延期原因
-2. 识别可压缩范围
-3. 评估影响（范围/质量/成本）
-4. 与干系人沟通
-5. 调整计划并记录
+## Sprint Management
+
+### Sprint Planning Checklist
+
+- [ ] Sprint goal is clear and measurable
+- [ ] All stories have acceptance criteria
+- [ ] Capacity is calculated (accounting for PTO, meetings, etc.)
+- [ ] Stories are estimated (story points or ideal days)
+- [ ] Dependencies are identified and accounted for
+
+### Daily Standup
+
+Answer these three questions:
+1. **Yesterday**: What did you accomplish?
+2. **Today**: What are you working on?
+3. **Blockers**: What is blocking you?
+
+**Rule**: Problems raised in standup get resolved outside standup.
+
+## Milestone Tracking
+
+| Milestone | Target Date | Current Status | Completion |
+|-----------|-----------|--------------|-----------|
+| MVP | | | 0% |
+| Beta | | | 0% |
+| Launch | | | 0% |
+
+## Retrospective
+
+Hold within 48 hours of sprint end:
+
+| Question | Purpose |
+|----------|--------|
+| What went well? | Reinforce good practices |
+| What didn't go well? | Identify problems |
+| What will we try differently? | Concrete action items |
+
+**Rules**:
+- Blameless culture — focus on systems, not people
+- Action items have owners and due dates
+- Follow up on previous retro actions

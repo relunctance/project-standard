@@ -1,42 +1,70 @@
-# 沟通协同标准
+# Communication Standards
 
-## 会议标准
+> Good communication prevents mistakes. Great communication prevents meetings.
 
-| 会议 | 频率 | 时长 | 参与人 |
-|------|------|------|--------|
-| 每日站会 | 每天 | 15min | 团队 |
-| 周会 | 每周 | 30min | 团队+干系人 |
-| 迭代评审 | 迭代末 | 1h | 团队+产品 |
-| 回顾会 | 迭代末 | 1h | 团队 |
+---
 
-## 信息同步标准
+## Meeting Standards
 
-### 同步内容
+| Meeting Type | Frequency | Duration | Required Attendees |
+|-------------|----------|---------|-------------------|
+| Daily standup | Daily | 15 min | Team |
+| Weekly sync | Weekly | 30 min | Team leads |
+| Sprint planning | Bi-weekly | 2 hours | Full team |
+| Retrospective | Bi-weekly | 1 hour | Full team |
+| All-hands | Monthly | 1 hour | All company |
 
-- 项目进度：每周同步
-- 风险预警：发现即同步
-- 变更通知：变更后 24h 内
-- 里程碑：提前 1 周预警
+### Meeting Rules
 
-### 同步渠道
+- [ ] Meeting has a clear agenda sent 24h in advance
+- [ ] Meeting has a designated facilitator
+- [ ] Meeting has a designated note-taker
+- [ ] Notes published within 24h of meeting
+- [ ] Action items have owners and due dates
 
-| 内容 | 渠道 |
-|------|------|
-| 日常沟通 | 即时通讯 |
-| 项目周报 | 邮件 |
-| 紧急问题 | 电话/视频 |
-| 决策记录 | 文档 |
+## Async Communication Principles
 
-## 决策机制
+> When in doubt, write it down. Written communication scales.
 
-- 技术决策：技术负责人
-- 产品决策：产品经理
-- 跨团队：项目负责人
-- 高风险：评审会
+- **Default to async** — synchronous meetings are expensive (multiply attendees × hourly rate)
+- **Write the context** — assume reader hasn't attended the meeting
+- **Make decisions explicit** — state what was decided and why
+- **State the ask** — "Please review by Friday" not "Let me know your thoughts"
 
-## 文档标准
+## Decision Communication
 
-- 决策文档：每次决策后 24h 内
-- 会议纪要：会议后 24h 内
-- 技术文档：上线前完成
-- API 文档：接口开发时同步
+| Decision Type | Communication Method | Audience |
+|-------------|-------------------|---------|
+| Architectural | Architecture Decision Record (ADR) | Tech lead + team |
+| Product | PR description + product doc | Product + relevant devs |
+| Process | Team announcement + updated docs | Affected teams |
+| Emergency | Slack/IM + follow-up email | All stakeholders |
+
+## Architecture Decision Record (ADR) Template
+
+```markdown
+# ADR-<number>: <title>
+
+## Status
+[Proposed | Accepted | Deprecated | Superseded]
+
+## Context
+[What is the issue? What is the situation?]
+
+## Decision
+[What is the decision?]
+
+## Consequences
+### Positive
+- ...
+
+### Negative
+- ...
+
+### Neutral
+- ...
+
+## Alternatives Considered
+1. [Alternative 1] — [Why rejected]
+2. [Alternative 2] — [Why rejected]
+```

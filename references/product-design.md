@@ -1,30 +1,73 @@
-# 产品设计标准
+# Product Design Standards
 
-## 设计流程
+> Great products solve the right problem, then solve it simply.
 
-1. 需求分析 → 2. 原型设计 → 3. 设计评审 → 4. 开发实现 → 5. 验证优化
+---
 
-## 设计评审检查点
+## Design Process
 
-- [ ] 用户路径清晰
-- [ ] 异常状态有处理
-- [ ] 移动端适配
-- [ ] 无障碍考虑
-- [ ] 文案简洁清晰
+### Jobs to Be Done (JTBD)
 
-## 交互设计原则
+> People don't want a quarter-inch drill. They want a quarter-inch hole.
 
-1. 所见即所得
-2. 操作可逆
-3. 及时反馈
-4. 容错设计
+- [ ] Identify the Job the user is trying to get done
+- [ ] Understand when the Job arises (context matters)
+- [ ] Identify pain points with current solutions
+- [ ] Define success criteria from user's perspective
 
-## 产品反熵增原则（参考 Jobs 产品观）
+### Problem Validation Before Solution
 
-> 来自 Steve Jobs 的产品哲学，可作为设计时的反向检查。
+| Phase | Question |
+|-------|----------|
+| Problem validation | Does this problem exist? Is it worth solving? |
+| Solution validation | Does our solution actually solve it? |
+| MVP | What's the smallest thing that proves value? |
+| Iteration | What did we learn? How do we improve? |
 
-- **不问用户要什么** — 用户不知道自己要什么，直到你把东西做出来给他们
-- **重新定义品类** — 不是第一个入场，而是把已有品类的烂体验做到极致
-- **聚焦即说不** — 砍掉 350 个想法，只做 10 个。评审时问：「我们是不是在做一个已经存在的烂品类的极致版本？」
-- **品味优先** — 宁可少做一件事，也要做到顶尖。「足够好」等于「不够好」
-- **看不见的地方也要完美** — 柜子背面用好木头，不是为了用户看见，是为了自己心安
+**Never start by building the solution.** Validate the problem first.
+
+## Jobs to Be Done Template
+
+```markdown
+## Job Statement
+[User] wants to [verb + outcome] so that [reason/context].
+
+## Current Alternatives
+1. [What they do today]
+2. [Workaround]
+
+## Pain Points
+- [Pain point 1]
+- [Pain point 2]
+
+## Success Criteria
+- [Criteria 1]
+- [Criteria 2]
+```
+
+## Jobs Anti-Entropy Principles (Jobs-Inspired)
+
+| Principle | Description |
+|---------|------------|
+| **Don't ask users what they want** | They don't know until they see it |
+| **Focus is saying no** | Cut 350 ideas, ship 10. Quality over quantity |
+| **Redefine the category** | Not first-to-market, but best execution |
+| **Perfect the invisible** | Good wood on the cabinet back |
+| **Simple > Clever** | If you have to explain it, it's too complex |
+
+## Feature Design Checklist
+
+- [ ] Does this solve a real problem (not a hypothetical one)?
+- [ ] Is this the simplest solution?
+- [ ] Can it be removed without breaking other things?
+- [ ] Have we watched someone use it (not just asked)?
+- [ ] What does "done" look like? (clear acceptance criteria)
+- [ ] What's the scope? What's explicitly NOT included?
+
+## Design Review Questions
+
+1. What problem does this solve?
+2. How does this fit into the user's Job to be Done?
+3. What's the simplest version that proves value?
+4. What happens if we're wrong?
+5. What did we learn from user research / observation?

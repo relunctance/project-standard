@@ -1,27 +1,57 @@
-# 指标体系标准
+# Metrics Standards
 
-## 核心指标
+> **Core question: What gets measured gets managed.**
 
-### 产品指标
+Metrics turn opinions into evidence and enable trend analysis over gut feelings.
 
-| 指标 | 定义 | 目标 |
-|------|------|------|
-| DAU | 日活跃用户数 | |
-| MAU | 月活跃用户数 | |
-| 转化率 | 完成目标用户/访问用户 | |
-| 留存率 | 次日/7日/30日留存 | |
+---
 
-### 质量指标
+## Core Metric Hierarchy
 
-| 指标 | 定义 | 目标 |
-|------|------|------|
-| 响应时间 | P50/P95/P99 | P99 < 1s |
-| 错误率 | 失败请求/总请求 | < 0.1% |
-| 可用性 | 正常运行时间 | ≥ 99.9% |
+| Level | Metric | Why It Matters |
+|-------|--------|---------------|
+| **North Star** | One metric that best reflects customer value | Aligns entire team |
+| **Leading** | Early indicators of NS movement | Allows quick response |
+| **Lag** | Outcome metrics | Confirms if strategy worked |
 
-## 指标定义规范
+### Example: E-commerce
 
-- 口径清晰，有明确计算公式
-- 数据来源明确
-- 更新频率定义
-- 异常阈值定义
+| Level | Metric | Example Value |
+|-------|--------|---------------|
+| North Star | Monthly Active Buyers | 50,000 |
+| Leading | New User Signup Rate | 1,200/day |
+| Lag | Revenue | $120K/mo |
+
+### Example: Developer Tool
+
+| Level | Metric | Example Value |
+|-------|--------|---------------|
+| North Star | Weekly Active Users | 8,000 |
+| Leading | CLI Install Count | 500/day |
+| Lag | GitHub Stars | 2,400 |
+
+## Product Metrics Checklist
+
+- [ ] North Star metric defined and agreed upon
+- [ ] 2-3 leading metrics support the NS
+- [ ] Each metric has a defined measurement method
+- [ ] Baseline established (before starting work)
+- [ ] Targets set (SMART: Specific, Measurable, Achievable, Relevant, Time-bound)
+- [ ] Dashboard exists and is reviewed regularly
+
+## Vanity vs. Actionable Metrics
+
+| Vanity Metric | Actionable Alternative |
+|-------------|---------------------|
+| "1M downloads" | "Monthly Active Users" |
+| "10K GitHub stars" | "Weekly active developers" |
+| "API calls" | "Successful API calls / error rate" |
+| "Page views" | "Sign-up conversion rate" |
+
+## A/B Testing Principles
+
+- Always have a hypothesis before testing
+- Test one variable at a time
+- Minimum sample size must be reached before concluding
+- Statistical significance: p < 0.05
+- Document what you learned regardless of outcome

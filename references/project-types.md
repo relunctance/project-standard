@@ -1,246 +1,218 @@
-# 项目分类系统 v2.0
+# Project Type System v2.0
 
-> **扫描前先判断项目类型，两级分类：业务形态决定「巡检什么」，技术栈决定「怎么巡检」。**
+> **Two-level classification before inspection: business form determines what to inspect, tech stack determines how to inspect.**
 
 ---
 
-## 两级分类设计
+## Two-Level Design
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│  Level 1: 业务形态（决定巡检重点）                      │
-│                                                         │
-│  前端应用 / 后端服务 / 智能体 / 基础设施 / 内容与文档      │
+│  Level 1: Business Form (determines inspection focus)    │
+│                                                           │
+│  Frontend / Backend / AI-Agent / Infrastructure / Content │
 └─────────────────────────────────────────────────────────┘
-                          ↓ 识别出 Level 1
+                          ↓ Level 1 identified
 ┌─────────────────────────────────────────────────────────┐
-│  Level 2: 技术栈（决定具体检查项）                       │
-│                                                         │
-│  Python / JavaScript-TS / Go / Rust / Java / PHP / ...  │
+│  Level 2: Tech Stack (determines specific check items)    │
+│                                                           │
+│  Python / JavaScript-TS / Go / Rust / Java / PHP / ...    │
 └─────────────────────────────────────────────────────────┘
 ```
 
 ---
 
-## Level 1: 业务形态
+## Level 1: Business Forms
 
-### 1.1 前端应用 Frontend
+### 1.1 Frontend
 
-有用户界面的客户端项目，覆盖 Web / 移动 App / 桌面 App / 小程序 / 插件。
+Client projects with a user interface: Web / Mobile App / Desktop / Mini-app / Plugin.
 
-| 视角 | 权重 | 重点问题 |
-|------|------|---------|
-| 用户 | **35%** | 核心路径流畅、错误提示友好、操作步骤少 |
-| 产品 | 25% | 功能完整性、承诺兑现度 |
-| 项目 | 15% | 部署配置、版本管理 |
-| 技术 | 25% | 性能安全、兼容性 |
+| Perspective | Weight | Key Issues |
+|------------|--------|-----------|
+| User | **35%** | Smooth core flows, friendly errors, fewer steps |
+| Product | 25% | Feature completeness, promise fulfillment |
+| Project | 15% | Deployment config, version management |
+| Tech | 25% | Performance, security, compatibility |
 
-**特有检查项**：
+**Type-specific checks:**
 
-| 子类型 | 特有检查项 |
-|--------|-----------|
-| **Web 应用** | 首屏加载、SEO、响应式、移动端适配 |
-| **移动 App** | 包大小、启动速度、权限申请、崩溃率 |
-| **桌面 App** | 安装包大小、升级机制、多平台支持 |
-| **小程序** | 包体积限制、平台 API 兼容性 |
-| **VSCode 插件** | Marketplace 描述 vs 实际功能、激活延迟、依赖体积 |
-| **Chrome 插件** | Manifest 版本、权限申请、API 兼容性 |
+| Sub-type | Additional Checks |
+|---------|-----------------|
+| **Web App** | First screen load, SEO, responsive, mobile adaptation |
+| **Mobile App** | Package size, launch speed, permission requests, crash rate |
+| **Desktop App** | Install size, upgrade mechanism, multi-platform support |
+| **Mini-app** | Package size limit, platform API compatibility |
+| **VSCode Plugin** | Marketplace description vs reality, activation delay, dependency size |
+| **Chrome Extension** | Manifest version, permission requests, API compatibility |
 
-**识别特征**：
-- Web：`index.html` / `pages/` / `templates/` / `public/`
-- 移动：`ios/` / `android/` / ` Flutter` / `React Native`
-- 桌面：`electron/` / `tauri/` / `windows/` / `macos/`
-- 小程序：`miniprogram/` / `wechat/` / `alipay/`
-- 插件：`extensions/` / `.vsix` / `manifest.json`
-
----
-
-### 1.2 后端服务 Backend
-
-纯服务端或工具型项目，覆盖 REST/gRPC API / 微服务 / CLI / 中间件 / DevOps 工具。
-
-| 视角 | 权重 | 重点问题 |
-|------|------|---------|
-| 技术 | **35%** | 性能、稳定性、扩展性、安全 |
-| 用户 | 25% | API 设计直觉性、文档清晰度 |
-| 产品 | 20% | 功能完整性、承诺兑现 |
-| 项目 | 20% | 部署规范、可观测性 |
-
-**特有检查项**：
-
-| 子类型 | 特有检查项 |
-|--------|-----------|
-| **REST/gRPC API** | 认证鉴权、版本管理、错误码规范、限流熔断 |
-| **微服务** | 服务发现、链路追踪、熔断降级、超时配置 |
-| **CLI 工具** | `--help` 清晰度、错误提示、dry-run 支持、参数设计 |
-| **中间件** | 连接池管理、资源泄漏、配置复杂度、监控指标 |
-| **DevOps 工具** | 幂等性、日志规范、权限控制、回滚机制 |
-| **安全工具** | 误报率、漏报率、规则可配置性、报告可读性 |
-
-**识别特征**：
-- API：`routes/` / `controllers/` / `api/` / `openapi.yaml` / `protobuf`
-- 微服务：`service/` / `grpc/` / `registry/` / `consul/`
-- CLI：`main.go` / `cli.py` / `__main__.py` / `console_scripts`
-- 中间件：`middleware/` / `broker/` / `queue/`
-- DevOps：`Dockerfile` / `docker-compose` / `.gitlab-ci.yml` / `Jenkinsfile`
+**Recognition signals:**
+- Web: `index.html` / `pages/` / `templates/` / `public/`
+- Mobile: `ios/` / `android/` / `flutter/` / `react-native/`
+- Desktop: `electron/` / `tauri/` / `windows/` / `macos/`
+- Plugin: `manifest.json` / `.vsix`
 
 ---
 
-### 1.3 智能体 / AI Agent
+### 1.2 Backend
 
-AI 相关的智能体、模型服务、数据管道。
+Server-side or tool projects: REST/gRPC API / Microservices / CLI / Middleware / DevOps.
 
-| 视角 | 权重 | 重点问题 |
-|------|------|---------|
-| 产品 | **30%** | 承诺的功能 vs 实际效果、幻觉处理 |
-| 用户 | 25% | 输入输出直觉性、错误可理解性 |
-| 技术 | 25% | 模型选择、Prompt 质量、评估体系 |
-| 项目 | 20% | 版本管理、可复现性 |
+| Perspective | Weight | Key Issues |
+|------------|--------|-----------|
+| Tech | **35%** | Performance, stability, scalability, security |
+| User | 25% | API intuitiveness, documentation clarity |
+| Product | 20% | Feature completeness, promise fulfillment |
+| Project | 20% | Deployment, observability |
 
-**特有检查项**：
+**Type-specific checks:**
 
-| 子类型 | 特有检查项 |
-|--------|-----------|
-| **Skill / Agent** | 激活关键词有效性、SKILL.md 准确性、工具调用可靠性 |
-| **AI 服务** | 推理延迟、Token 成本、模型版本管理 |
-| **ML Pipeline** | 特征工程可复现、模型可解释、评估指标选择 |
-| **数据管道** | 数据血缘、清洗规则、增量/全量策略 |
+| Sub-type | Additional Checks |
+|---------|-----------------|
+| **REST/gRPC API** | Auth, versioning, error codes, rate limiting, circuit breakers |
+| **Microservice** | Service discovery, tracing, graceful degradation, timeout config |
+| **CLI Tool** | --help clarity, error messages, dry-run support, flag design |
+| **Middleware** | Connection pool management, resource leaks, config complexity |
+| **DevOps** | Idempotency, logging standards, RBAC, rollback plan |
 
-**识别特征**：
-- Skill：`SKILL.md` / `_meta.json` / `skill.json` / `agent.json`
-- AI 服务：`model/` / `inference/` / `llm/` / `prompt/`
-- ML Pipeline：`features/` / `models/` / `notebooks/` / `dvc.yaml`
-- 数据管道：`etl/` / `pipeline/` / `airflow/` / `dbt/`
-
----
-
-### 1.4 基础设施 Infrastructure
-
-系统底层或运维相关项目，覆盖 IoT / 嵌入式 / 区块链 / 数据管道。
-
-| 视角 | 权重 | 重点问题 |
-|------|------|---------|
-| 技术 | **40%** | 稳定性、安全、资源占用 |
-| 项目 | 25% | 可维护性、文档完整性 |
-| 产品 | 20% | 功能边界清晰、需求匹配 |
-| 用户 | 15% | 配置复杂度、操作门槛 |
-
-**特有检查项**：
-
-| 子类型 | 特有检查项 |
-|--------|-----------|
-| **IoT / 嵌入式** | 内存占用、OTA 升级、功耗、崩溃恢复 |
-| **区块链 / 合约** | 合约安全审计、Gas 优化、代币经济设计 |
-| **数据管道** | 数据延迟、容错机制、回滚方案、血缘追踪 |
-
-**识别特征**：
-- IoT：`firmware/` / `arduino/` / `platformio/` / `embedded/`
-- 区块链：`contracts/` / `solidity/` / `hardhat.config`
-- 数据管道：`etl/` / `spark/` / `flink/` / `dbt/`
+**Recognition signals:**
+- API: `routes/` / `controllers/` / `api/` / `openapi.yaml`
+- Microservice: `service/` / `grpc/` / `registry/` / `consul/`
+- CLI: `main.go` / `cli.py` / `__main__.py` / `console_scripts`
+- Middleware: `middleware/` / `broker/` / `queue/`
+- DevOps: `Dockerfile` / `docker-compose` / `.gitlab-ci.yml`
 
 ---
 
-### 1.5 内容与文档 Content
+### 1.3 AI/Agent
 
-纯内容或文档类项目，不涉及代码运行。
+AI-related: Skills / Agents / Model services / ML pipelines.
 
-| 视角 | 权重 | 重点问题 |
-|------|------|---------|
-| 产品 | **35%** | 内容准确性、受众匹配度 |
-| 用户 | 30% | 导航清晰、搜索能力、阅读体验 |
-| 项目 | 20% | 更新节奏、内容质量把控 |
-| 技术 | 15% | 构建速度、SEO、链接有效性 |
+| Perspective | Weight | Key Issues |
+|------------|--------|-----------|
+| Product | **30%** | Promised capabilities vs actual effect, hallucination handling |
+| User | 25% | Input/output intuitiveness, error understandability |
+| Tech | 25% | Model selection, prompt quality, evaluation framework |
+| Project | 20% | Versioning, reproducibility |
 
-**特有检查项**：
+**Type-specific checks:**
 
-| 子类型 | 特有检查项 |
-|--------|-----------|
-| **SSG 文档站** | 搜索可用性、导航结构、代码块高亮、国际化 |
-| **API 文档** | 示例可运行性、变更追溯、版本对应 |
-| **静态博客** | 加载速度、图片优化、RSS 支持 |
+| Sub-type | Additional Checks |
+|---------|-----------------|
+| **Skill / Agent** | Activation keywords, SKILL.md accuracy, tool call reliability |
+| **AI Service** | Inference latency, token cost, model version management |
+| **ML Pipeline** | Feature reproducibility, model explainability, eval metrics |
+| **Data Pipeline** | Data lineage, cleaning rules, incremental/full reload strategy |
 
-**识别特征**：
-- SSG：`docs/` / `.vitepress/` / `docusaurus/` / `mkdocs/`
-- API Docs：`openapi.yaml` / `swagger/` / `postman/`
-- 博客：`_posts/` / `content/` / `hexo/` / `hugo/`
-
----
-
-### 1.6 通用项目 Generic
-
-无法归入以上类型的项目，均衡巡检。
-
-| 视角 | 权重 |
-|------|------|
-| 用户 | 25% |
-| 产品 | 25% |
-| 项目 | 25% |
-| 技术 | 25% |
+**Recognition signals:**
+- Skill: `SKILL.md` / `_meta.json` / `skill.json` / `agent.json`
+- AI Service: `model/` / `inference/` / `llm/` / `prompt/`
+- ML Pipeline: `features/` / `models/` / `notebooks/` / `dvc.yaml`
+- Data Pipeline: `etl/` / `pipeline/` / `airflow/` / `dbt/`
 
 ---
 
-## Level 2: 技术栈
+### 1.4 Infrastructure
 
-技术栈影响具体的检查方式，不影响视角权重。
+System-level or ops projects: IoT / Embedded / Blockchain / Data pipelines.
 
-| 技术栈 | 重点检查项 |
-|--------|-----------|
-| **Python** | 类型提示完整性、PEP8 规范、异步正确使用 |
-| **JavaScript / TypeScript** | ESLint/Prettier 配置、类型覆盖率、Tree-shaking |
-| **Go** | 错误处理规范、Context 传递、goroutine 泄漏 |
-| **Rust** | 生命周期标注、unsafe 块隔离、编译警告为零 |
-| **Java** | Spring Boot 注解规范、事务边界、内存泄漏 |
-| **PHP** | PSR 规范、Laravel 特有规范（Queue/Event/Middleware） |
-| **Ruby** | RuboCop 配置、Rails 约定 |
-| **Solidity** | 合约审计、重入防护、整数溢出 |
+| Perspective | Weight | Key Issues |
+|------------|--------|-----------|
+| Tech | **40%** | Stability, security, resource usage |
+| Project | 25% | Maintainability, documentation |
+| Product | 20% | Feature boundary clarity, requirement fit |
+| User | 15% | Configuration complexity, operational门槛 |
 
----
+**Type-specific checks:**
 
-## 自动判断流程
+| Sub-type | Additional Checks |
+|---------|-----------------|
+| **IoT / Embedded** | Memory footprint, OTA updates, power consumption, crash recovery |
+| **Blockchain / Contracts** | Contract security audit, gas optimization, token economics |
+| **Data Pipeline** | Data latency, fault tolerance, rollback, lineage tracking |
 
-```
-扫描项目 → 识别 Level 1 → 应用对应权重 + 检查项 → 识别 Level 2 → 应用技术栈检查
-```
-
-### Level 1 自动判断
-
-```
-1. 有 SKILL.md / _meta.json / skill.json？ → 智能体/Skill
-2. 有 ios/ / android/ / flutter/？ → 移动 App
-3. 有 electron/ / tauri/ / .vsix？ → 桌面 App / VSCode插件
-4. 有 firmware/ / arduino/ / platformio/？ → IoT/嵌入式
-5. 有 index.html / pages/ / templates/？ → Web 应用
-6. 有 routes/ / controllers/ / api/？ → 后端 API
-7. 有 main.py / cli.py / console_scripts？ → CLI 工具
-8. 有 Dockerfile / docker-compose / .gitlab-ci.yml？ → DevOps/中间件
-9. 有 contracts/ / solidity/？ → 区块链
-10. 有 features/ / models/ / notebooks/？ → ML/AI
-11. 有 docs/ / _posts/ / openapi.yaml？ → 内容与文档
-12. 其他 → 通用
-```
+**Recognition signals:**
+- IoT: `firmware/` / `arduino/` / `platformio/` / `embedded/`
+- Blockchain: `contracts/` / `solidity/` / `hardhat.config`
+- Data Pipeline: `etl/` / `spark/` / `flink/` / `dbt/`
 
 ---
 
-## 视角权重速查表
+### 1.5 Content/Docs
 
-| 业务形态 | 用户 | 产品 | 项目 | 技术 |
-|----------|------|------|------|------|
-| **前端应用** | 35% | 25% | 15% | 25% |
-| **后端服务** | 25% | 20% | 20% | 35% |
-| **智能体/AI** | 25% | 30% | 20% | 25% |
-| **基础设施** | 15% | 20% | 25% | 40% |
-| **内容与文档** | 30% | 35% | 20% | 15% |
-| **通用** | 25% | 25% | 25% | 25% |
+Content-only or documentation projects, no running code.
+
+| Perspective | Weight | Key Issues |
+|------------|--------|-----------|
+| Product | **35%** | Content accuracy, audience fit |
+| User | 30% | Navigation clarity, searchability, reading experience |
+| Project | 20% | Update rhythm, quality control |
+| Tech | 15% | Build speed, SEO, link validity |
+
+**Type-specific checks:**
+
+| Sub-type | Additional Checks |
+|---------|-----------------|
+| **SSG Docs** | Search usability, navigation structure, code highlighting, i18n |
+| **API Docs** | Runnable examples, change traceability, version alignment |
+| **Static Blog** | Load speed, image optimization, RSS support |
+
+**Recognition signals:**
+- SSG: `docs/` / `.vitepress/` / `docusaurus/` / `mkdocs/`
+- API Docs: `openapi.yaml` / `swagger/` / `postman/`
+- Blog: `_posts/` / `content/` / `hexo/` / `hugo/`
 
 ---
 
-## 重点优先级映射
+### 1.6 Generic
 
-| 业务形态 | 最重要 | 其次 | 再次 |
-|----------|--------|------|------|
-| 前端应用 | 用户（体验流畅） | 产品（功能完整） | 技术（性能安全） |
-| 后端服务 | 技术（稳定可靠） | 用户（API 易用） | 项目（可观测） |
-| 智能体/AI | 产品（效果达预期） | 用户（交互直觉） | 技术（Prompt 质量） |
-| 基础设施 | 技术（稳定安全） | 项目（可维护） | 产品（需求匹配） |
-| 内容与文档 | 产品（内容准确） | 用户（体验好找） | 项目（更新节奏） |
-| 通用 | 用户 > 产品 > 项目 > 技术 | |
+Projects that don't fit any category above. Equal weight across all perspectives.
+
+| Perspective | Weight |
+|------------|--------|
+| User | 25% |
+| Product | 25% |
+| Project | 25% |
+| Tech | 25% |
+
+---
+
+## Level 2: Tech Stack
+
+Tech stack affects *how* to inspect, not *what* perspective weights.
+
+| Stack | Key Checks |
+|-------|----------|
+| **Python** | Type hint completeness, PEP8, async correctness |
+| **JavaScript/TypeScript** | ESLint/Prettier, type coverage, tree-shaking |
+| **Go** | Error handling, context propagation, goroutine leaks |
+| **Rust** | Lifetime annotations, unsafe isolation, zero warnings |
+| **Java** | Spring Boot conventions, transaction boundaries, memory leaks |
+| **PHP** | PSR standards, Laravel-specific patterns |
+| **Solidity** | Contract audit, re-entrancy guards, integer overflow |
+
+---
+
+## Perspective Weight Quick Reference
+
+| Business Form | User | Product | Project | Tech |
+|--------------|------|---------|---------|------|
+| **Frontend** | 35% | 25% | 15% | 25% |
+| **Backend** | 25% | 20% | 20% | 35% |
+| **AI/Agent** | 25% | 30% | 20% | 25% |
+| **Infrastructure** | 15% | 20% | 25% | 40% |
+| **Content/Docs** | 30% | 35% | 20% | 15% |
+| **Generic** | 25% | 25% | 25% | 25% |
+
+---
+
+## Priority Mapping
+
+| Business Form | Most Important | Next | Third |
+|--------------|--------------|------|-------|
+| Frontend | User (UX flow) | Product (features) | Tech (perf/security) |
+| Backend | Tech (reliability) | User (API usability) | Project (observability) |
+| AI/Agent | Product (effectiveness) | User (interaction) | Tech (prompt quality) |
+| Infrastructure | Tech (stability) | Project (maintainability) | Product (requirement fit) |
+| Content/Docs | Product (content accuracy) | User (findability) | Project (update rhythm) |
+| Generic | User > Product > Project > Tech (equal) | |
