@@ -11,180 +11,176 @@
 
 ---
 
-## ✨ 为什么需要 project-standard？
+## ✨ Why project-standard?
 
 ```
-"这个项目怎么样？"
+"Is this project any good?"
   ↓
-开发者 A：代码还行吧
-开发者 B：功能都实现了
-开发者 C：我用的感觉还不错
+Developer A: "Code looks fine"
+Developer B: "Features are implemented"
+Developer C: "I think it's usable"
 ```
 
-没有统一标准 → 每个人说的不是同一件事。
+No common language → Everyone talks past each other.
 
-project-standard 给项目评估提供了**共同语言**——四个视角 + 一致标准 = 可比较、可追踪的巡检结果。
+project-standard gives project evaluation a **shared language** — four perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
-## 🎯 核心亮点
+## 🎯 Key Features
 
-### 四视角巡检框架
+### Four-Perspective Inspection Framework
 
-不是四个团队的工作，是同一个人审视项目的四个角度：
+Not four teams' work — four lenses for one person to examine any project:
 
-| 视角 | 问自己 | 发现什么 |
-|------|--------|---------|
-| 👤 **User** | 用起来顺手吗？ | CLI 设计、错误提示、上手门槛 |
-| 📦 **Product** | 说到做到了吗？ | README vs 实际、痛点未解决 |
-| 🏗 **Project** | 运作方式健康吗？ | learnings 闭环、巡检节奏 |
-| ⚙️ **Tech** | 代码健康吗？ | 重复代码、测试覆盖、安全 |
+| Perspective | Ask Yourself | Finds |
+|-------------|--------------|-------|
+| 👤 **User** | Is it pleasant to use? | CLI design, error messages, learning curve |
+| 📦 **Product** | Does it deliver what it promises? | README vs reality, unresolved pain points |
+| 🏗 **Project** | Is it managed well? | Learnings loop, inspection rhythm |
+| ⚙️ **Tech** | Is the code healthy? | Duplicates, test coverage, security |
 
-### 两级项目分类（覆盖 12+ 种项目类型）
+### Two-Level Project Taxonomy (12+ project types)
 
 ```
-Level 1: 业务形态（决定巡检重点）
-  ├── 前端应用  →  Web / 移动 App / 桌面 App / 小程序 / 插件
-  ├── 后端服务  →  REST API / 微服务 / CLI / DevOps / 中间件
-  ├── 智能体    →  Skill / Agent / ML Pipeline / AI 服务
-  ├── 基础设施  →  IoT 固件 / 区块链合约 / 数据管道
-  ├── 内容与文档 →  SSG 文档站 / API 文档 / 静态博客
-  └── 通用项目
+Level 1: Business Form (determines inspection focus)
+  ├── Frontend     → Web / Mobile / Desktop / Plugin / Mini-app
+  ├── Backend      → REST API / Microservice / CLI / DevOps / Middleware
+  ├── AI/Agent    → Skill / Agent / ML Pipeline / AI Service
+  ├── Infrastructure → IoT / Blockchain / Data Pipeline
+  ├── Content     → SSG Docs / API Docs / Static Blog
+  └── Generic
 
-Level 2: 技术栈（决定具体检查项）
+Level 2: Tech Stack (determines specific check items)
   Python / JavaScript-TS / Go / Rust / Java / PHP / Solidity / ...
 ```
 
-每个业务形态有**不同的视角权重**——移动 App 最看重用户体验，IoT 固件最看重技术稳定性。
+Each business form has **different perspective weights** — Mobile App cares most about UX, IoT firmware cares most about technical stability.
 
-### 无缝集成 auto-evolve
+### Seamless auto-evolve Integration
 
 ```
 auto-evolve scan
     ↓
-project-standard 自动判断项目类型
+project-standard auto-detects project type
     ↓
-加载对应 reference docs 作为评判标准
+Loads corresponding reference docs as evaluation criteria
     ↓
-输出有依据的巡检报告
+Outputs evidence-based inspection report
 ```
 
-不需要手动配置——project-standard 是 auto-evolve 的内置标准库。
+No manual configuration needed — project-standard is auto-evolve's built-in standard library.
 
 ---
 
-## 📂 完整的 Reference Docs
+## 📂 Complete Reference Docs
 
 ```
 references/
 ├── user/
-│   └── user-perspective.md          ← 用户体验检查清单
-├── product-requirements.md            ← 产品承诺 vs 现实检查
-├── project-inspection.md            ← 项目运作健康度检查
-├── project-types.md                ← 两级项目分类系统 v2.0
-├── code-standards.md              ← 代码质量标准 + 命名规范
-├── architecture.md                 ← 架构设计标准 + 评审模板
-├── security.md                     ← 安全规范
-├── git-workflow.md                ← Git 协作规范 + PR 模板
-├── quality.md                     ← 测试分层 + 覆盖率要求
-├── risk-management.md             ← 风险管理 + Pre-mortem 方法
-├── product-design.md               ← 产品设计原则 + Jobs 反熵增
-├── metrics.md                     ← 产品指标体系
-└── inspection-template.md          ← 巡检报告模板
+│   └── user-perspective.md          ← User experience checklist
+├── product-requirements.md            ← Product promises vs reality
+├── project-inspection.md            ← Project health checklist
+├── project-types.md                ← Two-level taxonomy v2.0
+├── code-standards.md              ← Code quality + naming conventions
+├── architecture.md                 ← Architecture standards + review template
+├── security.md                     ← Security guidelines
+├── git-workflow.md                ← Git workflow + PR template
+├── quality.md                     ← Test tiers + 100% coverage requirement
+├── risk-management.md             ← Risk management + Pre-mortem method
+├── product-design.md               ← Product design + Jobs anti-entropy principles
+├── metrics.md                     ← Product metrics system
+└── inspection-template.md          ← Inspection report template
 ```
 
 ---
 
-## 🚀 快速使用
+## 🚀 Quick Start
 
-### 配合 auto-evolve（推荐）
+### With auto-evolve (recommended)
 
 ```bash
 clawhub install project-standard
 clawhub install auto-evolve
 
-# 完成 — auto-evolve 自动加载标准库
+# Done — auto-evolve auto-loads the standard library
 python3 scripts/auto-evolve.py scan --dry-run
 ```
 
-### 单独作为巡检参照
+### Standalone as inspection reference
 
 ```bash
-# 直接阅读检查清单
 cat references/user/user-perspective.md
 cat references/code-standards.md
-
-# 用作团队评审标准
-cp -r references /your/project/
 ```
 
 ---
 
-## 🔍 项目类型权重速查
+## 🔍 Project Type Weight Reference
 
-| 业务形态 | User | Product | Project | Tech |
-|----------|------|---------|---------|------|
-| **前端应用** | 35% | 25% | 15% | 25% |
-| **后端服务** | 25% | 20% | 20% | 35% |
-| **智能体/AI** | 25% | 30% | 20% | 25% |
-| **基础设施** | 15% | 20% | 25% | 40% |
-| **内容与文档** | 30% | 35% | 20% | 15% |
-| **通用** | 25% | 25% | 25% | 25% |
+| Business Form | User | Product | Project | Tech |
+|--------------|------|---------|---------|------|
+| **Frontend** | 35% | 25% | 15% | 25% |
+| **Backend** | 25% | 20% | 20% | 35% |
+| **AI/Agent** | 25% | 30% | 20% | 25% |
+| **Infrastructure** | 15% | 20% | 25% | 40% |
+| **Content/Docs** | 30% | 35% | 20% | 15% |
+| **Generic** | 25% | 25% | 25% | 25% |
 
 ---
 
-## 💡 特色检查项
+## 💡 Signature Check Items
 
-### Pre-mortem 风险管理
+### Pre-mortem Risk Management
 
-> 「假设项目已经失败了，原因是什么？」比传统风险评估多发现 30% 的问题。
+> "Assume the project already failed — why?" This finds 30% more problems than traditional risk assessment.
 
 ```
 ┌─────────────────────────────────────┐
 │  👥 PEOPLE  │ ⚙️ PROCESS │ 💻 TECH │ 🌍 EXTERNAL  │
-│  关键人离职  │  时间线激进  │  扩展失败   │  市场变化   │
+│  Key person left  │  Aggressive timeline  │  Scaling failed   │  Market shift   │
 └─────────────────────────────────────┘
 ```
 
-### Jobs 产品反熵增原则
+### Jobs Anti-Entropy Product Principles
 
-> 「不问用户要什么 — 用户不知道自己想要什么，直到你把东西做出来。」
+> "Don't ask users what they want — they don't know until you show them."
 
-- 聚焦即说不（砍掉 350 个想法，只做 10 个）
-- 重新定义品类（不是第一个入场，而是把烂体验做到极致）
-- 看不见的地方也要完美（柜子背面用好木头）
+- **Focus is saying no** (cut 350 ideas, ship 10)
+- **Redefine the category** (not first to market, but best execution)
+- **Perfect the invisible** (good wood on the cabinet back)
 
-### 测试分层 + 100% 覆盖要求
+### Test Tiers + 100% Coverage Requirement
 
-| 层级 | 占比 | 说明 |
-|------|------|------|
-| Unit | 70% | 核心逻辑、工具函数 |
-| Integration | 20% | 跨模块交互 |
-| E2E | 10% | 核心用户路径 |
+| Tier | Ratio | Covers |
+|------|-------|--------|
+| Unit | 70% | Core logic, utility functions |
+| Integration | 20% | Cross-module interactions |
+| E2E | 10% | Core user paths |
 
-核心逻辑（Logic/Service/Dao）要求 **100% 覆盖**。
+Core logic (Logic/Service/Dao) requires **100% coverage**.
 
 ---
 
-## 🏗 与 auto-evolve 的关系
+## 🏗 Relationship with auto-evolve
 
 ```
-project-standard  ← 定义标准（裁判）
+project-standard  ← Defines standards (referee)
        ↑
-       │ 四视角框架 + reference docs
+       │ Four-perspective framework + reference docs
        │
-auto-evolve      ← 执行巡检（运动员）
+auto-evolve      ← Executes inspection (athlete)
        ↓
-  扫描结果 → 与标准对比 → 差距分析 → 闭环改进
+  findings → gap analysis → closed-loop improvement
 ```
 
 ---
 
-## 相关项目
+## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/gql-openclaw) — 四视角自动化巡检引擎
-- [SoulForce](https://github.com/relunctance/soul-force) — AI Agent 记忆进化系统
-- [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw 上下文记忆集成
+- [auto-evolve](https://github.com/relunctance/gql-openclaw) — Four-perspective automated inspection engine
+- [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
+- [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
 ---
 
