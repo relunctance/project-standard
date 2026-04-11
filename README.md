@@ -1,8 +1,8 @@
 # project-standard
 
-**The Four-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
+**The Five-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> Every project, four lenses: User → Product → Project → Tech. One consistent standard.
+> Every project, five lenses: User → Product → Project → Tech → Market. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
@@ -23,15 +23,15 @@ Developer C: "I think it's usable"
 
 No common language → Everyone talks past each other.
 
-project-standard gives project evaluation a **shared language** — four perspectives + consistent standards = comparable, trackable inspection results.
+project-standard gives project evaluation a **shared language** — five perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
 ## 🎯 Key Features
 
-### Four-Perspective Inspection Framework
+### Five-Perspective Inspection Framework
 
-Not four teams' work — four lenses for one person to examine any project:
+Not five teams' work — five lenses for one person to examine any project:
 
 | Perspective | Ask Yourself | Finds |
 |-------------|--------------|-------|
@@ -39,6 +39,7 @@ Not four teams' work — four lenses for one person to examine any project:
 | 📦 **Product** | Does it deliver what it promises? | README vs reality, unresolved pain points |
 | 🏗 **Project** | Is it managed well? | Learnings loop, inspection rhythm |
 | ⚙️ **Tech** | Is the code healthy? | Duplicates, test coverage, security |
+| 📊 **Market** | Does it have market presence? | Stars growth, ecosystem adoption, competitive edge |
 
 ### Two-Level Project Taxonomy (12+ project types)
 
@@ -79,6 +80,8 @@ No manual configuration needed — project-standard is auto-evolve's built-in st
 references/
 ├── user/
 │   └── user-perspective.md          ← User experience checklist
+├── market/
+│   └── market-perspective.md          ← Market presence + competitive edge
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
 ├── project-types.md                ← Two-level taxonomy v2.0
@@ -118,14 +121,14 @@ cat references/code-standards.md
 
 ## 🔍 Project Type Weight Reference
 
-| Business Form | User | Product | Project | Tech |
-|--------------|------|---------|---------|------|
-| **Frontend** | 35% | 25% | 15% | 25% |
-| **Backend** | 25% | 20% | 20% | 35% |
-| **AI/Agent** | 25% | 30% | 20% | 25% |
-| **Infrastructure** | 15% | 20% | 25% | 40% |
-| **Content/Docs** | 30% | 35% | 20% | 15% |
-| **Generic** | 25% | 25% | 25% | 25% |
+| Business Form | User | Product | Project | Tech | Market |
+|--------------|------|---------|---------|------|--------|
+| **Frontend** | 35% | 25% | 15% | 20% | 5% |
+| **Backend** | 25% | 20% | 20% | 30% | 5% |
+| **AI/Agent** | 25% | 30% | 15% | 20% | 10% |
+| **Infrastructure** | 15% | 20% | 25% | 35% | 5% |
+| **Content/Docs** | 30% | 35% | 15% | 10% | 10% |
+| **Generic** | 25% | 25% | 20% | 25% | 5% |
 
 ---
 
@@ -167,7 +170,7 @@ Core logic (Logic/Service/Dao) requires **100% coverage**.
 ```
 project-standard  ← Defines standards (referee)
        ↑
-       │ Four-perspective framework + reference docs
+       │ Five-perspective framework + reference docs
        │
 auto-evolve      ← Executes inspection (athlete)
        ↓
@@ -178,7 +181,7 @@ auto-evolve      ← Executes inspection (athlete)
 
 ## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/gql-openclaw) — Four-perspective automated inspection engine
+- [auto-evolve](https://github.com/relunctance/auto-evolve) — Five-perspective automated inspection engine
 - [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
 - [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
