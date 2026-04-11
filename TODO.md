@@ -2,7 +2,7 @@
 
 ## 背景
 
-project-standard 是自我进化闭环的"裁判"——定义四视角巡检标准。需要补充与 soul-force、auto-evolve、tangseng-brain 的对接协议，让标准层能感知自身更新并反馈给 L5。
+project-standard 是自我进化闭环的"裁判"——定义19 视角巡检标准。需要补充与 soul-force、auto-evolve、tangseng-brain 的对接协议，让标准层能感知自身更新并反馈给 L5。
 
 ---
 
@@ -10,7 +10,7 @@ project-standard 是自我进化闭环的"裁判"——定义四视角巡检标�
 
 | 功能 | 当前 | 架构需求 | 状态 |
 |------|------|----------|------|
-| 四视角标准定义 | ✅ | ✅ | 完成 |
+| 19 视角标准定义 | ✅ | ✅ | 完成 |
 | 条款只增不改 | ✅ | ✅ | 完成 |
 | 项目分类（业务形态 × 技术栈） | ✅ | ✅ | 完成 |
 | issue_id 生成规则 | ❌ | ✅ CODE/USER/PROD/PROJ 前缀 | **待实现** |
@@ -158,3 +158,75 @@ L6 qujin-editor
     ↓ standards-changed.json 更新
     ↓ 触发 soul-force 重新读取
 ```
+
+---
+
+## 更深层能力补全（v1.2+）
+
+### F. 标准冲突仲裁规则
+
+**目标**：19 个视角对同一问题可能有矛盾要求，需要仲裁
+
+**仲裁优先级**：
+```
+阻断(P0) > 严重(P1) > 警告(P2) > 提示(P3)
+用户体验 P0 > 技术便捷 P0（同等优先级时，用户体验优先）
+```
+
+**新增**：`references/arbitration-rules.md` 补充：
+- 同优先级冲突时，看哪个视角的 severity 更高
+- 特殊情况：user P0 = product P0 时，user 优先
+
+---
+
+### G. 标准废弃机制
+
+**目标**：过时标准占用编号，无法退出
+
+**实现**：
+- 废弃标准移入 `references/archived/` 目录
+- CHANGELOG 记录：`DEPRECATED: CODE-055 (2026-04-12) 原因：被 CODE-078 替代`
+- 保留编号供参考，但标记为 `deprecated: true`
+
+---
+
+### H. 检查项自动化测试脚本
+
+**目标**：每个 check 有配套测试，verify 时自动运行
+
+**实现**：
+- `references/check-registry/CODE-xxx_test.py` — 自动化测试
+- auto-evolve verify 时运行对应测试
+- 输出：`{check_id, pass: bool, evidence: "..."}`
+
+---
+
+### I. 检查项修复成本估算
+
+**目标**：tangseng-brain 按成本排序优化修复顺序
+
+**在 check-registry 中定义**：
+```yaml
+check_id: CODE-078
+title: 移除 console.log
+estimated_hours: 0.5    # 修复预估时间
+complexity: low          # low / medium / high
+```
+
+---
+
+### J. 19 视角交叉引用
+
+**目标**：同一问题被多个视角检查时，避免重复
+
+**实现**：
+- 当检查项涉及跨视角时，注明关联 check_id
+- 例：`CODE-045 (API 版本规范)` → 关联 `PROD-012 (API 兼容性)`
+
+**19 视角完整列表**：
+| 类别 | 视角 |
+|------|------|
+| **必需（5）** | user, product, tech, security, testing |
+| **类型必选（10）** | observability, reliability, integration, performance, cost_efficiency, compatibility, documentation, i18n, accessibility, business_compliance |
+| **可选（3）** | market_influence, business_sustainability, industry_vertical |
+| **额外（1）** | project（项目管理） |
