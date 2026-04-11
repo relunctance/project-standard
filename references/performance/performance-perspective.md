@@ -112,6 +112,111 @@ Performance perspective focuses on **efficiency and responsiveness** — does th
 - No baseline metrics — degradation is invisible
 - Test environment not representative of production
 
+### 7. Performance Budgets
+
+**Are performance expectations formally defined and enforced?**
+
+Performance budgets define the **maximum acceptable values** for each metric, enforced in CI. Without budgets, degradation is invisible until users complain.
+
+#### How to Define Performance Budgets
+
+Budgets are defined per project type in `project-standard` and can be overridden per project in a `performance-budgets.json` file at the repo root:
+
+```json
+{
+  "budget_version": "1.0",
+  "project_type": "backend",
+  "budgets": {
+    "latency": {
+      "p50_ms": 50,
+      "p95_ms": 150,
+      "p99_ms": 300,
+      "ttfb_ms": 100
+    },
+    "resources": {
+      "memory_mb": 512,
+      "cpu_percent": 70
+    },
+    "scalability": {
+      "max_concurrent_users": 1000,
+      "requests_per_second": 500
+    },
+    "reliability": {
+      "error_rate_percent": 0.1,
+      "timeout_rate_percent": 0.5
+    }
+  }
+}
+```
+
+#### Default Budgets by Project Type
+
+**Frontend (Web/Mobile/Desktop)**
+
+| Metric | Budget | Rationale |
+|--------|--------|-----------|
+| First Contentful Paint (FCP) | < 1.8s | Core Web Vitals |
+| Largest Contentful Paint (LCP) | < 2.5s | Core Web Vitals |
+| Time to Interactive (TTI) | < 3.8s | Core Web Vitals |
+| Cumulative Layout Shift (CLS) | < 0.1 | Core Web Vitals |
+| Bundle size (initial JS) | < 250KB gzipped | Fast load |
+| API round-trip (P99) | < 500ms | Responsive feel |
+
+**Backend (REST API / Microservice)**
+
+| Metric | Budget | Rationale |
+|--------|--------|-----------|
+| P50 latency | < 50ms | Fast for most users |
+| P95 latency | < 150ms | Acceptable for 95% |
+| P99 latency | < 300ms | SLA boundary |
+| TTFB | < 100ms | CDN/proxy overhead |
+| Error rate | < 0.1% | High availability |
+| Memory per instance | < 512MB | Cost efficiency |
+| Cold start | < 3s | Serverless/container |
+
+**AI/Agent**
+
+| Metric | Budget | Rationale |
+|--------|--------|-----------|
+| Inference latency (P99) | < 2s | User patience |
+| Token throughput | > 50 tokens/s | Real-time feel |
+| Memory usage | < 2GB | Hardware constraint |
+| Model load time | < 30s | Cold start acceptable |
+| Batch processing throughput | > 100 items/s | Throughput work |
+
+**Infrastructure / IoT**
+
+| Metric | Budget | Rationale |
+|--------|--------|-----------|
+| P99 command latency | < 100ms | Real-time control |
+| Heartbeat interval | < 60s | Failure detection |
+| Memory footprint | < 64MB | Embedded constraint |
+| OTA update time | < 5min | User experience |
+| Error rate | < 0.01% | Safety critical |
+
+**Content / Docs (SSG / Static Blog)**
+
+| Metric | Budget | Rationale |
+|--------|--------|-----------|
+| Build time per page | < 2s | Fast iteration |
+| Total build time | < 60s | Full site rebuild |
+| Bundle size | < 100KB | Fast load |
+| Time to Interactive | < 1.5s | Static simplicity |
+
+#### Budget Enforcement
+
+- [ ] `performance-budgets.json` exists in repo root with defined budgets
+- [ ] CI runs performance tests against budgets on every PR
+- [ ] Budget violations fail CI (not just warnings)
+- [ ] Historical trend tracked: budget violations over time are escalated
+- [ ] Budget overrides are documented and reviewed periodically
+
+**Typical Problems:**
+- No `performance-budgets.json` — budgets defined nowhere
+- Budgets defined but not enforced in CI
+- Budgets too loose (everything passes) — not meaningful
+- Budgets too tight (everything fails) — team ignores them
+
 ---
 
 ## Output Template

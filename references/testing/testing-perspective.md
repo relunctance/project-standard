@@ -113,11 +113,85 @@ Testing perspective focuses on **quality assurance** — does the project have s
 - No smoke/sanity tests for critical paths
 - Security-critical paths lack explicit negative test cases
 
+### 7. Tooling Matrix
+
+**Are the right testing tools used for the project type?**
+
+Using the wrong tools makes testing painful and unreliable. Each project type has recommended tooling.
+
+#### Testing Tools by Project Type
+
+**Frontend (Web / Mobile / Desktop)**
+
+| Tool | Purpose | Required |
+|------|---------|----------|
+| Jest / Vitest | Unit testing for components and logic | ✅ |
+| React Testing Library / Vue Test Utils | Component testing | ✅ |
+| Playwright / Cypress | E2E testing for critical user flows | ✅ |
+| Lighthouse / WebPageTest | Performance and Core Web Vitals | ✅ |
+| SonarQube / ESLint | Static analysis | ✅ |
+| Storybook (optional) | Visual regression + component isolation | Optional |
+
+**Backend (REST API / Microservice / CLI)**
+
+| Tool | Purpose | Required |
+|------|---------|----------|
+| pytest / JUnit / Go testing | Unit testing | ✅ |
+| TestContainers | Database integration testing | ✅ |
+| Pact / Spring Cloud Contract | API contract testing | ✅ |
+| k6 / Gatling / Locust | Load and stress testing | ✅ |
+| SonarQube | Static analysis + coverage | ✅ |
+| OWASP ZAP (CI) | Security scanning | Recommended |
+
+**AI/Agent (Skill / Agent / ML Pipeline)**
+
+| Tool | Purpose | Required |
+|------|---------|----------|
+| pytest / unittest | Unit testing for logic | ✅ |
+| Behavior Testing (LLM eval) | Output quality evaluation | ✅ |
+| Prompt injection detection | Adversarial input testing | ✅ |
+| regression suite | Guard against model regressions | ✅ |
+| Data versioning (DVC) | Training data lineage | Recommended |
+| Great Expectations | Data validation | Recommended |
+
+**Infrastructure (IoT / Blockchain / Data Pipeline)**
+
+| Tool | Purpose | Required |
+|------|---------|----------|
+| pytest / ginkgo | Unit + integration | ✅ |
+| contract testing | Protocol/state verification | ✅ |
+| chaos engineering (Chaos Monkey) | Failure mode testing | ✅ |
+| Terraform test frameworks | Infrastructure validation | ✅ |
+| Property-based testing (fast-check) | State machine testing | Recommended |
+
+**Content / Docs (SSG / Static Blog)**
+
+| Tool | Purpose | Required |
+|------|---------|----------|
+| Jest / Vitest | JS unit tests (if interactive) | ✅ |
+| Visual regression (Percy/Chromatic) | UI rendering | ✅ |
+| Link checker (broken-link-checker) | No dead links | ✅ |
+| spell-checker (cspell) | Spelling | ✅ |
+| prose lint (textlint) | Content quality | Optional |
+
+#### Tool Configuration Standards
+
+- [ ] Test runner is configured with coverage reporting enabled
+- [ ] Coverage thresholds are enforced (fails CI below threshold)
+- [ ] Mock libraries are configured for external dependencies (DB, HTTP, time)
+- [ ] Test parallelization is configured (not running sequentially in CI)
+- [ ] Static analysis runs in CI without manual trigger
+- [ ] Flaky test detection is enabled (tests that fail 50%+ of runs)
+
+**Typical Problems:**
+- Wrong tool for job: using Selenium for API testing (slow + fragile)
+- Coverage threshold set to 0% (never fails)
+- Tests run sequentially despite 100+ tests (40-minute CI)
+- Flaky tests ignored instead of fixed or quarantined
+
 ---
 
 ## Output Template
-
-```markdown
 ## 🧪 Testing Perspective Results
 
 ### Overall Rating: [ Excellent / Good / Acceptable / Poor ]

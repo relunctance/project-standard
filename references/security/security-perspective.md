@@ -111,6 +111,46 @@ Security perspective focuses on **defensive posture** — does the project prote
 - Horizontal privilege escalation: User A accesses User B's data
 - No permission checks on state-changing operations
 
+### 7. Compliance & Legal
+
+**Does the project meet relevant regulatory and legal requirements?**
+
+- [ ] GDPR: If handling EU user data, privacy policy + data processing terms exist
+- [ ] HIPAA: If handling US health data, BAA + security controls documented
+- [ ] SOC2: If enterprise customers, audit readiness documented
+- [ ] PCI-DSS: If handling payment data, compliance scope documented
+- [ ] Data retention policies: How long data is kept, how it's deleted
+- [ ] Consent management: Users can access, correct, delete their data
+- [ ] Privacy by Design: Data minimization, purpose limitation documented
+- [ ] For AI/ML: Model cards document training data provenance and limitations
+- [ ] Cookie/content privacy policies for sites with tracking
+
+**Typical Problems:**
+- Collecting more data than needed ("just in case")
+- No data retention policy — data kept forever
+- No way for users to export or delete their data
+- AI model trained on data without licensing rights
+- Cookie banners without actual consent tracking
+
+### 8. Threat Modeling
+
+**Has the project been systematically analyzed for threats?**
+
+- [ ] STRIDE threat model applied: for each component, consider Spoofing, Tampering, Repudiation, Information Disclosure, DoS, Elevation of Privilege
+- [ ] Data flow diagram exists: shows how data moves through the system
+- [ ] Trust boundaries identified: where untrusted input enters the system
+- [ ] Security architecture document describes defensive layers
+- [ ] Abuse cases documented: how could an attacker misuse this feature?
+- [ ] New features go through security design review before implementation
+- [ ] Incident response plan exists and is tested
+
+**Typical Problems:**
+- No threat modeling — security is reactive only
+- Data flow diagram doesn't exist or is outdated
+- Trust boundaries not documented — unclear what is "inside" vs "outside"
+- Abuse cases not considered — "users wouldn't do that"
+- Security review only happens after a breach
+
 ---
 
 ## Output Template
@@ -147,6 +187,22 @@ Security perspective focuses on **defensive posture** — does the project prote
 | Known CVEs | ✅ Pass / ❌ Fail | N vulnerabilities |
 | CVE Scanning | ✅ Pass / ❌ Fail | ... |
 | Outdated Deps | ⚠️ N major behind | ... |
+
+### Compliance & Legal
+| Check | Status | Finding |
+|-------|--------|---------|
+| GDPR / Privacy | ✅/❌/N/A | ... |
+| Data retention policy | ✅/❌ | ... |
+| User data rights | ✅/❌ | ... |
+| AI model provenance | ✅/❌/N/A | ... |
+
+### Threat Modeling
+| Check | Status | Finding |
+|-------|--------|---------|
+| Data flow diagram | ✅/❌ | ... |
+| Trust boundaries | ✅/❌ | ... |
+| Abuse cases | ✅/❌ | ... |
+| Security design review | ✅/❌ | ... |
 
 ### Priority Fixes
 1. [Most critical]
