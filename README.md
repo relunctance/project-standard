@@ -1,11 +1,16 @@
 # project-standard
 
+**Knowledge Base — Project Inspection Standards**
+
+> ⚠️ **This repository contains ONLY knowledge (standards, schemas, reference docs).** It has no code. Code implementations live in [auto-evolve](https://github.com/relunctance/auto-evolve).
+
+---
+
 **The Nineteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
 > Every project, nineteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility → Reliability → Cost Efficiency → Compatibility → Industry Vertical → Business/Compliance. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
 
 **中文**: [README.zh-CN.md](README.zh-CN.md)
 
@@ -129,12 +134,8 @@ references/
 ├── user-interaction-protocol.md    ← When/how to ask user for confirmation
 ├── fix-action-registry/            ← Standardized auto-fix actions
 ├── scanner-contract/
-│   ├── scanner-contract.md        ← Interface specification (reference)
-│   ├── llm_evaluator.py         ← LLM评分子引擎（可用于各scanner）
-│   ├── security_scanner.py      ← Security Scanner完整示例实现
-│   └── test_scanner_contract.py ← Scanner测试框架 + 合同验证
-├── report-generator/
-│   └── report_generator.py       ← Markdown/HTML/JSON/飞书卡片报告生成器
+│   └── scanner-contract.md        ← Interface specification (knowledge only)
+├── report-generator/               ← Report format specs (knowledge only, code in auto-evolve)
 ├── scan-history/                  ← Scan history storage + trend format
 ├── scan-history/                  ← Scan history storage + trend format
 ├── perspective-config-schema.md     ← perspective-config.yaml完整schema
