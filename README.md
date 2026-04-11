@@ -1,8 +1,8 @@
 # project-standard
 
-**The Eleven-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
+**The Fourteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> Every project, eleven lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Observability → Documentation. One consistent standard.
+> Every project, fourteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
@@ -23,15 +23,15 @@ Developer C: "I think it's usable"
 
 No common language → Everyone talks past each other.
 
-project-standard gives project evaluation a **shared language** — eleven perspectives + consistent standards = comparable, trackable inspection results.
+project-standard gives project evaluation a **shared language** — fourteen perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
 ## 🎯 Key Features
 
-### Eleven-Perspective Inspection Framework
+### Fourteen-Perspective Inspection Framework
 
-Not eleven teams' work — eleven lenses for one person to examine any project:
+Not fourteen teams' work — fourteen lenses for one person to examine any project:
 
 | Perspective | Ask Yourself | Finds |
 |-------------|--------------|-------|
@@ -41,11 +41,14 @@ Not eleven teams' work — eleven lenses for one person to examine any project:
 | ⚙️ **Tech** | Is the code healthy? | Duplicates, complexity, dependencies |
 | 📊 **Market Influence** | Is it visible and growing? | Stars, ecosystem, competitive edge |
 | 💼 **Business Sustainability** | Can it survive long-term? | Funding, governance, maintenance plan |
-| 🔒 **Security** | Is it vulnerable to attacks? | Injection, XSS, auth, compliance |
+| 🔒 **Security** | Is it vulnerable to attacks? | Injection, XSS, auth, compliance, threat modeling |
 | ⚡ **Performance** | Is it efficient under load? | Latency budgets, memory, scalability |
 | 🧪 **Testing** | Is it protected from regressions? | Coverage, tooling matrix, CI enforcement |
+| 🔗 **Integration** | Does it integrate cleanly? | Dependency health, API contracts, compatibility |
 | 📡 **Observability** | Can you diagnose it when it breaks? | Logs, metrics, traces, alerting |
 | 📚 **Documentation** | Can users and contributors succeed? | Onboarding, reference, architecture |
+| 🌍 **i18n** | Can global users use it? | Locale support, RTL, content localization |
+| ♿ **Accessibility** | Can users with disabilities use it? | Keyboard nav, screen reader, contrast |
 
 ### Two-Level Project Taxonomy (12+ project types)
 
@@ -96,10 +99,16 @@ references/
 │   └── performance-perspective.md       ← Performance budgets + efficiency
 ├── testing/
 │   └── testing-perspective.md           ← Test coverage + tooling matrix
+├── integration/
+│   └── integration-perspective.md      ← Dependency health + API contracts + compatibility
 ├── observability/
 │   └── observability-perspective.md     ← Logs + metrics + tracing + alerting
 ├── documentation/
 │   └── documentation-perspective.md    ← Onboarding + reference + architecture
+├── i18n/
+│   └── i18n-perspective.md            ← Locale support + RTL + content localization
+├── accessibility/
+│   └── accessibility-perspective.md     ← Keyboard nav + screen reader + contrast
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
 ├── project-types.md                ← Two-level taxonomy v2.0
@@ -139,14 +148,14 @@ cat references/code-standards.md
 
 ## 🔍 Project Type Weight Reference
 
-| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Observ | Docs |
-|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|------|
-| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 15% | 20% | 10% | 10% |
-| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 5% |
-| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 5% |
-| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 5% |
-| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 40% |
-| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% |
+| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Integr | Observ | Docs | i18n | a11y |
+|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|--------|------|------|------|
+| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 10% | 20% | 10% | 10% | 10% | 5% | 15% |
+| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 15% | 5% | 0% | 0% |
+| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 15% | 5% | 5% | 5% |
+| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 20% | 5% | 0% | 0% |
+| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 5% | 40% | 10% | 5% |
+| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% | 10% | 5% | 5% |
 
 ---
 
@@ -188,7 +197,7 @@ Core logic (Logic/Service/Dao) requires **100% coverage**.
 ```
 project-standard  ← Defines standards (referee)
        ↑
-       │ Eleven-perspective framework + reference docs
+       │ Fourteen-perspective framework + reference docs
        │
 auto-evolve      ← Executes inspection (athlete)
        ↓
@@ -199,7 +208,7 @@ auto-evolve      ← Executes inspection (athlete)
 
 ## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/auto-evolve) — Eleven-perspective automated inspection engine
+- [auto-evolve](https://github.com/relunctance/auto-evolve) — Fourteen-perspective automated inspection engine
 - [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
 - [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
