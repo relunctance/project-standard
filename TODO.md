@@ -320,3 +320,55 @@ class PerspectiveScanner(ABC):
     
     def scan(self, context: ScanContext) -> ScanResult: ...
 ```
+
+---
+
+## 边缘功能（v1.4+）
+
+### P. 检查项有效性统计
+
+**目标**：哪个 check 实际发现了最多问题（实践数据）
+
+**命令**：`project-standard stats`
+
+**输出**：
+```json
+{
+  "most_active_checks": [
+    {"check_id": "CODE-045", "found_count": 23, "avg_fix_time_hours": 1.5},
+    {"check_id": "SEC-012", "found_count": 18, "avg_fix_time_hours": 4.2}
+  ]
+}
+```
+
+---
+
+### Q. 标准搜索 CLI
+
+**目标**：快速找到相关 check
+
+**命令**：`standards find "API error"`
+
+**输出**：
+```
+CODE-045: API 错误必须返回统一格式 (severity: high, P1)
+PROD-012: API 兼容性声明 (severity: medium, P2)
+```
+
+---
+
+### R. Check 提案流程
+
+**目标**：如何提交新 check 到 project-standard
+
+**实现**：完善 `CONTRIBUTING.md`
+
+```markdown
+## 提交新 Check 流程
+
+1. 在 `references/check-registry/` 创建新 check YAML
+2. 在对应 perspective 文档中引用
+3. 更新 `VERSION` + `CHANGELOG.md`
+4. 提交 PR，标注 `check-proposal` 标签
+5. tangseng-brain review 后合并
+```
