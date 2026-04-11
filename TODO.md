@@ -372,3 +372,54 @@ PROD-012: API 兼容性声明 (severity: medium, P2)
 4. 提交 PR，标注 `check-proposal` 标签
 5. tangseng-brain review 后合并
 ```
+
+---
+
+## 多租户支持（v1.5+）
+
+### MT-1. per-tenant 版本
+
+**目标**：每个租户有独立的 standards 版本
+
+```
+references/
+  global/           # 厂商维护，全局共享
+    CODE-001.md
+    USER-001.md
+  tenants/
+    {tenant_id}/    # 租户私有覆盖
+      CODE-xxx.md   # 覆盖 global 中的同名条款
+```
+
+**读取优先级**：租户私有 > Global
+
+---
+
+### MT-2. per-tenant check-registry
+
+**目标**：租户可以禁用某些检查项
+
+```yaml
+# tenant_{xxx}/check-overrides.yaml
+disabled:
+  - CODE-045  # 该租户不需要 API 版本检查
+```
+
+---
+
+### MT-3. 行业模板初始化
+
+**目标**：新租户从行业模板创建
+
+```
+templates/
+  fintech/     # 金融行业标准
+  healthcare/  # 医疗行业标准
+  ecommerce/  # 电商行业标准
+  generic/     # 通用模板
+```
+
+```bash
+# 初始化时
+auto-evolve init --tenant-id "xxx" --template "fintech"
+```
