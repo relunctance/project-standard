@@ -1,8 +1,8 @@
 # project-standard
 
-**The Five-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
+**The Eight-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> Every project, five lenses: User → Product → Project → Tech → Market. One consistent standard.
+> Every project, eight lenses: User → Product → Project → Tech → Market → Security → Performance → Testing. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
@@ -23,23 +23,26 @@ Developer C: "I think it's usable"
 
 No common language → Everyone talks past each other.
 
-project-standard gives project evaluation a **shared language** — five perspectives + consistent standards = comparable, trackable inspection results.
+project-standard gives project evaluation a **shared language** — eight perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
 ## 🎯 Key Features
 
-### Five-Perspective Inspection Framework
+### Eight-Perspective Inspection Framework
 
-Not five teams' work — five lenses for one person to examine any project:
+Not eight teams' work — eight lenses for one person to examine any project:
 
 | Perspective | Ask Yourself | Finds |
 |-------------|--------------|-------|
 | 👤 **User** | Is it pleasant to use? | CLI design, error messages, learning curve |
 | 📦 **Product** | Does it deliver what it promises? | README vs reality, unresolved pain points |
 | 🏗 **Project** | Is it managed well? | Learnings loop, inspection rhythm |
-| ⚙️ **Tech** | Is the code healthy? | Duplicates, test coverage, security |
+| ⚙️ **Tech** | Is the code healthy? | Duplicates, complexity, dependencies |
 | 📊 **Market** | Does it have market presence? | Stars growth, ecosystem adoption, competitive edge |
+| 🔒 **Security** | Is it vulnerable to attacks? | Injection, XSS, auth, dependency vulnerabilities |
+| ⚡ **Performance** | Is it efficient under load? | Latency, memory leaks, query efficiency |
+| 🧪 **Testing** | Is it protected from regressions? | Unit coverage, integration tests, CI enforcement |
 
 ### Two-Level Project Taxonomy (12+ project types)
 
@@ -82,6 +85,12 @@ references/
 │   └── user-perspective.md          ← User experience checklist
 ├── market/
 │   └── market-perspective.md          ← Market presence + competitive edge
+├── security/
+│   └── security-perspective.md       ← Security audit checklist
+├── performance/
+│   └── performance-perspective.md     ← Performance efficiency checklist
+├── testing/
+│   └── testing-perspective.md         ← Test coverage + quality checklist
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
 ├── project-types.md                ← Two-level taxonomy v2.0
@@ -121,14 +130,14 @@ cat references/code-standards.md
 
 ## 🔍 Project Type Weight Reference
 
-| Business Form | User | Product | Project | Tech | Market |
-|--------------|------|---------|---------|------|--------|
-| **Frontend** | 35% | 25% | 15% | 20% | 5% |
-| **Backend** | 25% | 20% | 20% | 30% | 5% |
-| **AI/Agent** | 25% | 30% | 15% | 20% | 10% |
-| **Infrastructure** | 15% | 20% | 25% | 35% | 5% |
-| **Content/Docs** | 30% | 35% | 15% | 10% | 10% |
-| **Generic** | 25% | 25% | 20% | 25% | 5% |
+| Business Form | User | Product | Project | Tech | Market | Security | Perf | Test |
+|--------------|------|---------|---------|------|--------|----------|------|------|
+| **Frontend** | 35% | 25% | 10% | 15% | 5% | 15% | 15% | 20% |
+| **Backend** | 25% | 20% | 15% | 20% | 5% | 20% | 15% | 15% |
+| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 15% | 10% | 15% |
+| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 20% | 20% | 15% |
+| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% |
+| **Generic** | 25% | 25% | 15% | 15% | 5% | 15% | 15% | 15% |
 
 ---
 
@@ -170,7 +179,7 @@ Core logic (Logic/Service/Dao) requires **100% coverage**.
 ```
 project-standard  ← Defines standards (referee)
        ↑
-       │ Five-perspective framework + reference docs
+       │ Eight-perspective framework + reference docs
        │
 auto-evolve      ← Executes inspection (athlete)
        ↓
@@ -181,7 +190,7 @@ auto-evolve      ← Executes inspection (athlete)
 
 ## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/auto-evolve) — Five-perspective automated inspection engine
+- [auto-evolve](https://github.com/relunctance/auto-evolve) — Eight-perspective automated inspection engine
 - [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
 - [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
