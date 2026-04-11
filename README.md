@@ -126,6 +126,7 @@ references/
 │   └── business-compliance-perspective.md ← License compliance + data privacy + IP + regulatory
 ├── scoring-algorithm.md               ← Unified scoring methodology
 ├── arbitration-rules.md              ← Cross-perspective conflict resolution
+├── user-interaction-protocol.md    ← When/how to ask user for confirmation
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
 ├── project-types.md                ← Two-level taxonomy v2.0 + Quick/Full scan + required/optional
