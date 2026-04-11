@@ -1,0 +1,41 @@
+# perspective-config.ai-agent.yaml
+#
+# Example: AI/Agent project (Skill, Agent, ML Pipeline, AI Service)
+# Tighter performance budgets, AI-specific security checks
+
+version: "1.0"
+project_type: "ai-agent"
+
+required:
+  - user
+  - product
+  - tech
+  - security
+  - testing
+
+optional:
+  - market_influence        # AI ecosystem adoption signals
+  - business_sustainability # Model maintenance + versioning
+
+perspective_overrides:
+  # AI projects: TTFT (Time to First Token) matters
+  performance:
+    budgets:
+      ttft_ms: 3000        # Time to first token
+      p99_latency_ms: 500  # Streaming latency
+      cold_start_ms: 10000 # Model loading
+
+  # AI projects: extra security for model weights + prompts
+  security:
+    checks:
+      - prompt_injection     # RAG/agent prompt injection
+      - model_theft          # Model weight protection
+      - training_data_leak   # Training data exposure
+
+  # AI projects: cost monitoring critical
+  cost_efficiency:
+    ai:
+      track_api_cost: true
+      budget_monthly_usd: 1000
+
+scan_mode: "full"  # AI projects need full scan due to complexity

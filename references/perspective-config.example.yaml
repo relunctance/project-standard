@@ -1,0 +1,88 @@
+# perspective-config.example.yaml
+#
+# Example configuration for project-standard
+# Copy this to your project's .project-standard.yaml and customize
+#
+# Usage:
+#   1. Copy to your project root as .project-standard.yaml
+#   2. Customize per your project type and needs
+#   3. auto-evolve reads this to determine active perspectives
+
+version: "1.0"
+project_type: "backend"  # See project-types.md for full list
+
+# ============================================================
+# Required perspectives (always active, cannot be disabled)
+# ============================================================
+required:
+  - user              # User experience + onboarding
+  - product           # Feature completeness + delivery
+  - tech              # Code quality + architecture
+  - security          # Security audit + threat modeling
+  - testing           # Test coverage + CI quality
+
+# ============================================================
+# Type-required perspectives (active based on project type)
+# ============================================================
+# All project types get these by default:
+#   performance, integration, observability, documentation,
+#   i18n, accessibility, reliability, cost_efficiency,
+#   compatibility, business_compliance
+#
+# Override below to customize per project:
+type_required: []
+
+# ============================================================
+# Optional perspectives (off by default, enable explicitly)
+# ============================================================
+optional:
+  # Uncomment to enable:
+  # - market_influence       # Community metrics + ecosystem
+  # - business_sustainability # Funding + governance + longevity
+  # - industry_vertical      # Vertical-specific compliance
+
+# ============================================================
+# Disabled perspectives (override defaults)
+# ============================================================
+disabled:
+  # Example: Frontend project may not need compatibility with
+  # multiple backend versions, so disable compatibility checks:
+  # - compatibility
+
+# ============================================================
+# Perspective-specific overrides
+# ============================================================
+perspective_overrides:
+  # Example: More strict security for public-facing projects
+  # security:
+  #   min_severity: "low"  # Also flag Low severity issues
+  #
+  # Example: AI/ML project needs extra performance budget checks
+  # performance:
+  #   budget:
+  #     p99_latency_ms: 500   # Tighter for real-time AI
+  #     cold_start_ms: 2000   # Allow slower cold starts for ML
+
+# ============================================================
+# Scan modes
+# ============================================================
+scan_mode: "quick"  # "quick" or "full" (see project-types.md)
+
+# ============================================================
+# Project metadata
+# ============================================================
+project:
+  name: "my-awesome-project"
+  version: "1.0.0"
+  repo: "https://github.com/org/my-awesome-project"
+
+# ============================================================
+# Notification settings
+# ============================================================
+notifications:
+  on_scan_complete: true
+  on_critical_finding: true
+  on_escalation: true
+  channel: "feishu"  # or "email", "slack"
+  recipients:
+    - "ou_your_user_id_here"

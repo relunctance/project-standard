@@ -1,0 +1,40 @@
+# perspective-config.backend.yaml
+#
+# Example: Backend project (REST API / Microservice / CLI / DevOps / Middleware)
+# Security and Reliability are critical
+
+version: "1.0"
+project_type: "backend"
+
+required:
+  - user
+  - product
+  - tech
+  - security
+  - testing
+
+optional: []
+
+perspective_overrides:
+  # Backend: Reliability is critical for APIs
+  reliability:
+    sla:
+      uptime: 99.9    # 99.9% uptime
+      rto_minutes: 5  # Recovery Time Objective
+      rpo_minutes: 1  # Recovery Point Objective
+
+  # Backend: Compatibility across API versions
+  compatibility:
+    api:
+      version_strategy: "header"   # X-API-Version header
+      deprecation_notice_days: 90
+
+  # Backend: Observability required
+  observability:
+    must_have:
+      - structured_logging
+      - health_endpoint
+      - metrics_endpoint
+      - distributed_tracing
+
+scan_mode: "full"

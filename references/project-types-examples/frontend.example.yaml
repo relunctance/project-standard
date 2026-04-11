@@ -1,0 +1,41 @@
+# perspective-config.frontend.yaml
+#
+# Example: Frontend project (Web / Mobile / Desktop / Plugin / Mini-app)
+# Performance and Accessibility are critical
+
+version: "1.0"
+project_type: "frontend"
+
+required:
+  - user
+  - product
+  - tech
+  - security
+  - testing
+
+optional:
+  - market_influence    # npm downloads, star trends
+
+perspective_overrides:
+  # Frontend: WCAG AA compliance required
+  accessibility:
+    wcag_level: "AA"
+    checks:
+      - keyboard_navigation
+      - screen_reader_support
+      - color_contrast_4.5_1
+
+  # Frontend: Performance budgets for Core Web Vitals
+  performance:
+    budgets:
+      lcp_ms: 2500     # Largest Contentful Paint
+      fid_ms: 100      # First Input Delay
+      cls: 0.1         # Cumulative Layout Shift
+      ttfb_ms: 800
+
+  # Frontend: i18n often required
+  i18n:
+    rtl_support: true
+    min_locales: 2     # At least en + one other
+
+scan_mode: "full"
