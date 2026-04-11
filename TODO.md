@@ -230,3 +230,93 @@ complexity: low          # low / medium / high
 | **类型必选（10）** | observability, reliability, integration, performance, cost_efficiency, compatibility, documentation, i18n, accessibility, business_compliance |
 | **可选（3）** | market_influence, business_sustainability, industry_vertical |
 | **额外（1）** | project（项目管理） |
+
+---
+
+## 生态与工具补全（v1.3+）
+
+### K. 标准覆盖率报告
+
+**目标**：工具告诉用户"项目只覆盖了 60% 的 CODE 检查项"
+
+**命令**：`project-standard coverage --repo .`
+
+**输出**：
+- 哪些 check 没被调用
+- 哪些标准完全没覆盖
+- 格式：HTML 报告 + JSON 详细数据
+
+---
+
+### L. 自定义检查项扩展机制
+
+**目标**：用户想增加自己的检查项，不需要 fork 仓库
+
+**实现**：
+- 项目本地 `.project-standard/custom-checks/` 目录
+- 自动合并到标准检查项
+- 不影响上游升级
+
+**目录结构**：
+```
+.project-standard/
+  custom-checks/
+    CODE-900_my-custom.yaml
+    USER-900_my-custom.yaml
+```
+
+---
+
+### M. 检查项版本迁移
+
+**目标**：标准升级后，旧 check ID 变更有据可查
+
+**实现**：
+- `references/version-migration.md` 记录 check ID 变更
+- 提供迁移脚本：`migrate.py --from v1.0 --to v1.1`
+
+```markdown
+## v1.0 → v1.1 迁移
+
+| 旧 ID | 新 ID | 变化 |
+|--------|--------|------|
+| CODE-030 | CODE-030 | 不变 |
+| CODE-031 | DEPRECATED | 被 CODE-078 替代 |
+| USER-010 | USER-010 | 不变 |
+```
+
+---
+
+### N. 扫描历史对比工具
+
+**目标**：知道这次扫描比上次好了还是坏了
+
+**命令**：`project-standard diff --run-id a --run-id b`
+
+**输出**：
+- 哪些问题新增
+- 哪些已修复
+- 哪些退化（之前修好了又出现了）
+
+---
+
+### O. Perspective Scanner 插件契约
+
+**目标**：用户可贡献新的视角 scanner
+
+**实现**：
+- `references/scanner-contract.md` 定义标准 scanner 接口
+- 新 scanner 实现接口 → 自动被 auto-evolve 加载
+
+**接口定义**：
+```python
+class PerspectiveScanner(ABC):
+    @property
+    def name(self) -> str: ...
+    @property
+    def perspective(self) -> str: ...
+    @property
+    def severity_mapping(self) -> dict: ...
+    
+    def scan(self, context: ScanContext) -> ScanResult: ...
+```
