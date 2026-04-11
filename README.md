@@ -130,13 +130,18 @@ references/
 ├── business-compliance/
 │   └── business-compliance-perspective.md ← License compliance + data privacy + IP + regulatory
 ├── scoring-algorithm.md               ← Unified scoring methodology
-├── arbitration-rules.md              ← Cross-perspective conflict resolution
+├── arbitration-rules.md            ← Perspective boundaries + conflict resolution
 ├── user-interaction-protocol.md    ← When/how to ask user for confirmation
+├── perspective-dependencies.md      ← Scanner execution order + data flow
+├── version-migration.md           ← Version evolution + breaking change policy
+├── check-registry/
+│   └── check-registry.md         ← All check IDs (source of truth)
 ├── fix-action-registry/            ← Standardized auto-fix actions
 ├── scanner-contract/
 │   └── scanner-contract.md        ← Interface specification (knowledge only)
 ├── report-generator/               ← Report format specs (knowledge only, code in auto-evolve)
 ├── scan-history/                  ← Scan history storage + trend format
+├── CONTRIBUTING.md                 ← Quick start guide for contributors
 ├── scan-history/                  ← Scan history storage + trend format
 ├── perspective-config-schema.md     ← perspective-config.yaml完整schema
 ├── auto-evolve-integration.md      ← How auto-evolve loads and executes
