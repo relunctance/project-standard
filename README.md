@@ -127,6 +127,11 @@ references/
 ├── scoring-algorithm.md               ← Unified scoring methodology
 ├── arbitration-rules.md              ← Cross-perspective conflict resolution
 ├── user-interaction-protocol.md    ← When/how to ask user for confirmation
+├── fix-action-registry/            ← Standardized auto-fix actions
+├── scanner-contract/              ← Scanner interface + execution model
+├── scan-history/                  ← Scan history storage + trend format
+├── perspective-config-schema.md     ← perspective-config.yaml完整schema
+├── auto-evolve-integration.md      ← How auto-evolve loads and executes
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
 ├── project-types.md                ← Two-level taxonomy v2.0 + Quick/Full scan + required/optional
