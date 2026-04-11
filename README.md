@@ -1,8 +1,8 @@
 # project-standard
 
-**The Fourteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
+**The Eighteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> Every project, fourteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility. One consistent standard.
+> Every project, eighteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility → Reliability → Cost Efficiency → Compatibility → Industry Vertical. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
@@ -23,15 +23,15 @@ Developer C: "I think it's usable"
 
 No common language → Everyone talks past each other.
 
-project-standard gives project evaluation a **shared language** — fourteen perspectives + consistent standards = comparable, trackable inspection results.
+project-standard gives project evaluation a **shared language** — eighteen perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
 ## 🎯 Key Features
 
-### Fourteen-Perspective Inspection Framework
+### Eighteen-Perspective Inspection Framework
 
-Not fourteen teams' work — fourteen lenses for one person to examine any project:
+Not eighteen teams' work — eighteen lenses for one person to examine any project:
 
 | Perspective | Ask Yourself | Finds |
 |-------------|--------------|-------|
@@ -49,6 +49,10 @@ Not fourteen teams' work — fourteen lenses for one person to examine any proje
 | 📚 **Documentation** | Can users and contributors succeed? | Onboarding, reference, architecture |
 | 🌍 **i18n** | Can global users use it? | Locale support, RTL, content localization |
 | ♿ **Accessibility** | Can users with disabilities use it? | Keyboard nav, screen reader, contrast |
+| 🔄 **Reliability** | Does it fail gracefully? | SLA, failover, backup, disaster recovery |
+| 💰 **Cost Efficiency** | Is it cost-effective? | Compute, storage, AI/ML, CI/CD costs |
+| 🔀 **Compatibility** | Can it evolve without breaking users? | API versioning, backward/forward compatibility |
+| 🏢 **Industry Vertical** | Does it meet industry requirements? | Healthcare/Finance/Education/Government/IoT/Custom |
 
 ### Two-Level Project Taxonomy (12+ project types)
 
@@ -109,9 +113,19 @@ references/
 │   └── i18n-perspective.md            ← Locale support + RTL + content localization
 ├── accessibility/
 │   └── accessibility-perspective.md     ← Keyboard nav + screen reader + contrast
+├── reliability/
+│   └── reliability-perspective.md       ← SLA + failover + backup + disaster recovery
+├── cost-efficiency/
+│   └── cost-efficiency-perspective.md ← Compute + storage + AI/ML + CI/CD costs
+├── compatibility/
+│   └── compatibility-perspective.md    ← API versioning + backward/forward compatibility
+├── industry-vertical/
+│   └── industry-vertical-perspective.md ← Healthcare/Finance/Education/Government/IoT/Custom
+├── scoring-algorithm.md               ← Unified scoring methodology
+├── arbitration-rules.md              ← Cross-perspective conflict resolution
 ├── product-requirements.md            ← Product promises vs reality
 ├── project-inspection.md            ← Project health checklist
-├── project-types.md                ← Two-level taxonomy v2.0
+├── project-types.md                ← Two-level taxonomy v2.0 + Quick/Full scan + required/optional
 ├── code-standards.md              ← Code quality + naming conventions
 ├── architecture.md                 ← Architecture standards + review template
 ├── security.md                     ← Security guidelines
@@ -148,14 +162,16 @@ cat references/code-standards.md
 
 ## 🔍 Project Type Weight Reference
 
-| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Integr | Observ | Docs | i18n | a11y |
-|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|--------|------|------|------|
-| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 10% | 20% | 10% | 10% | 10% | 5% | 15% |
-| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 15% | 5% | 0% | 0% |
-| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 15% | 5% | 5% | 5% |
-| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 20% | 5% | 0% | 0% |
-| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 5% | 40% | 10% | 5% |
-| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% | 10% | 5% | 5% |
+| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Integr | Observ | Docs | i18n | a11y | Rel | Cost | Compat | Ind |
+|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|--------|------|------|------|-----|------|-------|-----|
+| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 10% | 20% | 10% | 10% | 10% | 5% | 15% | — | — | 10% | — |
+| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 15% | 5% | — | — | 20% | — | 20% | — |
+| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 15% | 5% | 5% | 5% | 15% | 25% | 15% | — |
+| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 20% | 5% | — | — | 25% | 20% | 20% | — |
+| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 5% | 40% | 10% | 5% | — | — | — | — |
+| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% | 10% | 5% | 5% | 10% | 10% | 10% | — |
+
+*— = Type-required (active only for that project type) | Ind = Industry Vertical (opt-in)*
 
 ---
 
@@ -197,7 +213,7 @@ Core logic (Logic/Service/Dao) requires **100% coverage**.
 ```
 project-standard  ← Defines standards (referee)
        ↑
-       │ Fourteen-perspective framework + reference docs
+       │ Eighteen-perspective framework + reference docs
        │
 auto-evolve      ← Executes inspection (athlete)
        ↓
@@ -208,7 +224,7 @@ auto-evolve      ← Executes inspection (athlete)
 
 ## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/auto-evolve) — Fourteen-perspective automated inspection engine
+- [auto-evolve](https://github.com/relunctance/auto-evolve) — Eighteen-perspective automated inspection engine
 - [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
 - [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
