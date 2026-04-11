@@ -1,266 +1,206 @@
-# Industry Vertical Perspective Inspection Standards
+# Industry Vertical Perspective
 
-> **Core Question: Does the project meet industry-specific regulatory and quality requirements?**
-
-Industry Vertical perspective focuses on **domain-specific compliance and quality standards** — does the project meet requirements that apply to its specific industry? This is not a default perspective — it must be **activated per-project** and **customized by the team** based on their industry.
+> Vertical-specific compliance and quality standards. Each industry has unique regulatory requirements that generic project standards cannot cover.
 
 ---
 
-## How This Perspective Works
+## Dimension Overview
 
-Unlike other perspectives which are always applicable, Industry Vertical is a **pluggable framework**:
+Industry vertical standards address:
+1. **Regulatory Compliance** — Domain-specific laws and regulations
+2. **Data Handling** — How sensitive data is processed, stored, transmitted
+3. **Audit Trail** — Required logging and record-keeping
+4. **Certification** — Industry-standard certifications and standards
 
-1. **Activate** the perspective for a project by specifying the industry type
-2. **Inherit** the base checks for that industry
-3. **Extend** with organization-specific requirements
-4. **Override** any check that doesn't apply (with documented reason)
+---
 
-The scanner reads a `industry-vertical.yaml` in the repo root:
+## Vertical Modules
 
-```yaml
-version: "1.0"
-industry: healthcare          # Activated industry type
-organization: acme-health    # Organization override tag
-extends: []                  # Additional industry modules to include
+### Healthcare (HIPAA / FDA / HL7 / FHIR)
 
-# Override any inherited check
-overrides:
-  - check_id: HIPAA_001
-    status: not_applicable
-    reason: "No PHI processed — patient data stays in separate system"
+#### Regulatory Compliance
 
-# Organization-specific additions
-additions:
-  - id: ACME_INTERNAL_001
-    description: "All external API calls must be logged to internal SIEM"
-    severity: high
-    dimension: audit_logging
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_HLTH_001 | PHI (Protected Health Information) is encrypted at rest | Critical | Yes |
+| IND_HLTH_002 | PHI is encrypted in transit (TLS 1.2+) | Critical | Yes |
+| IND_HLTH_003 | Audit logs capture all PHI access events | Critical | No |
+| IND_HLTH_004 | Business Associate Agreement (BAA) signed with all vendors handling PHI | High | No |
+| IND_HLTH_005 | Patient data retention and deletion policies documented | High | No |
+| IND_HLTH_006 | HIPAA breach notification procedure exists and tested | Critical | No |
+| IND_HLTH_007 | FDA 21 CFR Part 11 compliance for electronic records (if applicable) | High | No |
+| IND_HLTH_008 | HL7 FHIR resources validated against spec version in use | High | Yes |
+
+#### Data Handling
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_HLTH_101 | No PHI in logs, error messages, or analytics | Critical | Yes |
+| IND_HLTH_102 | De-identification procedures for data used in testing | High | No |
+| IND_HLTH_103 | Data backfill uses synthetic/test data only | High | Yes |
+
+---
+
+### Finance (PCI-DSS / SOC 2 / SOX / GLBA / FINRA)
+
+#### Regulatory Compliance
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_FIN_001 | PCI-DSS scope defined and documented | Critical | No |
+| IND_FIN_002 | Cardholder data (PAN) never stored; only tokenized references | Critical | Yes |
+| IND_FIN_003 | PCI DSS cryptography requirements implemented (key management) | Critical | No |
+| IND_FIN_004 | SOC 2 audit evidence available and current | High | No |
+| IND_FIN_005 | SOX application-level controls documented | High | No |
+| IND_FIN_006 | GLBA Safeguards Rule: data security program documented | High | No |
+| IND_FIN_007 | FINRA communication review controls in place (if broker-dealer) | High | No |
+
+#### Audit Trail
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_FIN_101 | All financial transactions logged with immutable audit trail | Critical | No |
+| IND_FIN_102 | Logs are retained for regulatory period (min 7 years for some contexts) | High | No |
+| IND_FIN_103 |privileged access to financial systems logged and reviewed | High | No |
+| IND_FIN_104 | Segregation of duties enforced in financial workflows | Critical | No |
+
+---
+
+### Education (FERPA / COPPA / Title IV)
+
+#### Regulatory Compliance
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_EDU_001 | FERPA: Parent/student consent mechanisms for data collection | High | No |
+| IND_EDU_002 | FERPA: Directory information opt-out respected | High | No |
+| IND_EDU_003 | COPPA: Age verification or parental consent for users under 13 | Critical | No |
+| IND_EDU_004 | COPPA: Data minimization for children's data (no behavioral profiling) | Critical | No |
+| IND_EDU_005 | Student records access limited to legitimate educational interest | High | No |
+| IND_EDU_006 | Third-party ed-tech vendors have data sharing agreements | High | No |
+
+---
+
+### Government (FedRAMP / FISMA / NIST / Section 508)
+
+#### Regulatory Compliance
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_GOV_001 | FedRAMP authorization status documented (if cloud service) | Critical | No |
+| IND_GOV_002 | FIPS 140-2 validated cryptography in use | Critical | No |
+| IND_GOV_003 | NIST SP 800-53 controls implemented and evidence available | High | No |
+| IND_GOV_004 | AC/IA/AU controls from NIST framework applied | High | No |
+| IND_GOV_005 | Data sovereignty requirements met (FedRAMP Authorized cloud region) | Critical | No |
+
+#### Accessibility (Section 508 / WCAG)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_GOV_101 | Section 508 compliance self-assessment completed | High | No |
+| IND_GOV_102 | VPAT (Voluntary Product Accessibility Template) published | High | No |
+| IND_GOV_103 | Government user authentication via PIV/CAC card support (if required) | High | No |
+
+---
+
+### IoT / Embedded (IEC 62443 / FDA IoT / ETSI EN 303 645)
+
+#### Regulatory Compliance
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_IOT_001 | IEC 62443 security level targets defined per device class | High | No |
+| IND_IOT_002 | Firmware update mechanism is signed and verified | Critical | Yes |
+| IND_IOT_003 | No hardcoded credentials in firmware | Critical | Yes |
+| IND_IOT_004 | FDA IoT cybersecurity guidance followed (if medical device adjacent) | Critical | No |
+| IND_IOT_005 | ETSI EN 303 645 cyber security requirements implemented | High | No |
+
+#### Operational Security
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_IOT_101 | Device telemetry authenticated and encrypted | Critical | Yes |
+| IND_IOT_102 | Default credentials must be changed on first use | Critical | Yes |
+| IND_IOT_103 | Network attack surface minimized (unnecessary ports/services disabled) | High | Yes |
+| IND_IOT_104 | IoT device identity and certificate management in place | High | No |
+
+---
+
+## Custom Vertical Module
+
+For domains not listed above, create a new module following this template:
+
+```markdown
+### {Vertical Name} ({Relevant Regulations})
+
+#### Regulatory Compliance
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_{ABBR}_001 | {Description} | {Critical/High/Medium/Low} | {Yes/No} |
+
+#### Data Handling
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_{ABBR}_101 | {Description} | {Critical/High/Medium/Low} | {Yes/No} |
 ```
 
----
+### Adding a Custom Vertical
 
-## Supported Industry Base Modules
-
-### Healthcare / HealthTech
-
-| Check Category | Description |
-|---------------|-------------|
-| HIPAA Compliance | Protected Health Information (PHI) handling, BAA requirements |
-| FDA Software | 21 CFR Part 11 (electronic records), software as medical device |
-| Clinical Data | De-identification requirements, clinical trial data handling |
-| Patient Safety | Alert fatigue, clinical decision support safety |
-
-**Base Checks (HIPAA):**
-- [ ] BAA signed with all cloud/service vendors handling PHI
-- [ ] PHI encrypted at rest and in transit
-- [ ] Access to PHI is logged and audited
-- [ ] Minimum necessary access: only data needed for the task
-- [ ] Patient right to access/deletion implemented
-- [ ] Breach notification procedure documented
-
-### Financial Services / FinTech
-
-| Check Category | Description |
-|---------------|-------------|
-| PCI-DSS | Payment card data handling, cardholder data protection |
-| SOC 2 | Security, availability, confidentiality, processing integrity |
-| KYC/AML | Customer identification, anti-money laundering |
-| Regulatory Reporting | Required disclosures, transaction reporting |
-
-**Base Checks (PCI-DSS):**
-- [ ] Cardholder data is not stored (only payment token retained)
-- [ ] Card data never appears in logs
-- [ ] Payment processing uses PCI-compliant third parties
-- [ ] Card data environment is isolated from other systems
-- [ ] Annual PCI assessment performed
-
-### Education / EdTech
-
-| Check Category | Description |
-|---------------|-------------|
-| FERPA | Student education records privacy |
-| COPPA | Children's Online Privacy Protection (under 13) |
-| Accessibility (IDEA) | Individualized education program requirements |
-| Academic Integrity | Plagiarism detection, exam proctoring |
-
-**Base Checks (FERPA):**
-- [ ] Student consent required before data collection
-- [ ] Directory information opt-out respected
-- [ ] Parent/eligible student access to records implemented
-- [ ] Third-party disclosure agreements in place
-- [ ] Student data deletion rights implemented
-
-### Government / CivicTech
-
-| Check Category | Description |
-|---------------|-------------|
-| FedRAMP | US federal cloud security authorization |
-| Section 508 | Government digital accessibility |
-| Records Management | Federal records retention and destruction |
-| Accessibility (Section 508) | Federal IT accessibility requirements |
-
-**Base Checks (Section 508):**
-- [ ] Conformance level documented (A, AA, or AAA target)
-- [ ] All digital content accessible to assistive technology
-- [ ] Alternative formats available on request
-- [ ] Accessibility testing included in CI
-
-### E-Commerce / Retail
-
-| Check Category | Description |
-|---------------|-------------|
-| Consumer Protection | Return policies, price accuracy, advertising truthfulness |
-| PCI-DSS | Payment card processing |
-| Data Privacy | CCPA/CPRA compliance for California residents |
-| Product Safety | Recall notification systems |
-
-**Base Checks (Consumer Protection):**
-- [ ] Return policy clearly stated before purchase
-- [ ] Price displayed includes all fees (no surprise charges at checkout)
-- [ ] Advertising claims substantiated
-- [ ] Product recall system exists
-
-### Media / Entertainment
-
-| Check Category | Description |
-|---------------|-------------|
-| Content Rights | Licensing, territorial restrictions |
-| GDPR/Media | Right to be forgotten for media platforms |
-| Age Ratings | Content rating disclosure |
-| Advertising | Native advertising clearly labeled |
-
-### IoT / Connected Devices
-
-| Check Category | Description |
-|---------------|-------------|
-| FDA (connected devices) | Software as Medical Device registration |
-| Consumer IoT | NIST IoT security guidelines |
-| FCC | Radio frequency compliance |
-| Safety Standards | Electrical/mechanical safety testing |
-
-### Custom / Internal
-
-Organizations can create their own base module by:
-1. Copying the `custom` template
-2. Defining their organization's specific checks
-3. Versioning the module in their internal artifact repository
-
----
-
-## Customization Framework
-
-### Defining Custom Checks
-
-```yaml
-version: "1.0"
-industry: custom
-organization: acme-corp
-
-dimensions:
-  - name: custom_dimension
-    weight: 30
-    checks:
-      - id: ACME_001
-        description: "All services must emit standardized metrics to company Observability platform"
-        severity: high
-        auto_actionable: true
-      - id: ACME_002
-        description: "All user-facing strings must be reviewed by Legal before shipping"
-        severity: medium
-        auto_actionable: false
-        requires_human_review: true
-```
-
-### Versioning Custom Modules
-
-Custom modules should be versioned:
-- Semantic versioning: `1.0.0`, `1.1.0`, `2.0.0`
-- Breaking changes always bump major version
-- Version is pinned in `industry-vertical.yaml`
+1. Add vertical-specific check IDs to this document
+2. Register all `IND_*` checks in `../check-registry/check-registry.md`
+3. Add vertical to `perspective-config.yaml` → `industry_vertical` → `vertical: "your-vertical"`
+4. Document regulatory basis in the check description
 
 ---
 
 ## Output Template
 
-```markdown
-## 🏢 Industry Vertical Perspective Results
+When running a scan with Industry Vertical enabled, the report section should include:
 
-**Industry:** [industry name]
-**Organization:** [organization tag or N/A]
-**Module Version:** [version]
-
-### Overall Rating: [ Excellent / Good / Acceptable / Poor ]
-
-### Industry Compliance
-| Check | Status | Finding |
-|-------|--------|---------|
-| [ID] | ✅ Pass / ❌ Fail / ⚠️ Warning / N/A | ... |
-
-### Organization-Specific
-| Check | Status | Finding |
-|-------|--------|---------|
-| [ACME_001] | ✅/❌ | ... |
-
-### Priority Actions
-1. [Most critical compliance gap]
-2. [Next]
-...
+```json
+{
+  "vertical": "healthcare",
+  "regulations": ["HIPAA", "FDA 21 CFR Part 11"],
+  "checks_passed": 6,
+  "checks_failed": 2,
+  "critical_issues": 1,
+  "findings": [
+    {
+      "check_id": "IND_HLTH_003",
+      "regulation": "HIPAA",
+      "description": "Audit logs capture all PHI access events",
+      "severity": "critical",
+      "passed": false,
+      "evidence": "Missing event type: patient record export",
+      "remediation": "Add audit log for patient record export operations"
+    }
+  ]
+}
 ```
 
 ---
 
-## Perspective Weights by Project Type
+## Evaluation Criteria
 
-| Business Form | Weight | Rationale |
-|--------------|--------|-----------|
-| **Frontend** | 10% | Industry requirements often apply regardless of frontend type |
-| **Backend** | 20% | Business logic often contains regulated data/processes |
-| **AI/Agent** | 20% | AI/ML in regulated industries (healthcare, finance) adds complexity |
-| **Infrastructure** | 15% | Cloud/infrastructure compliance often industry-specific |
-| **Content/Docs** | 5% | Content itself rarely regulated unless health/education |
-| **Generic** | 10% | Default baseline |
-
-> **Note:** When no industry is specified, this perspective is excluded from scoring and marked as "Not Activated."
+| Grade | Criteria |
+|-------|----------|
+| **Excellent** | All vertical-specific checks pass; third-party certifications current |
+| **Good** | ≤2 minor findings, no critical issues |
+| **Acceptable** | Critical findings addressed within SLA; certifications in progress |
+| **Poor** | Critical issues unaddressed; regulatory risk exposed |
+| **Non-compliant** | Major regulatory violations; certification revoked or denied |
 
 ---
 
-## Activation Guide
+## Perspective Weights
 
-To activate for a project:
-
-1. Determine the relevant industry module (or create a custom one)
-2. Create `industry-vertical.yaml` at the repo root
-3. Review inherited checks and override any that don't apply
-4. Add organization-specific checks
-5. Scanner will automatically pick up the config
-
-```yaml
-# Example: Activating for a healthcare project
-version: "1.0"
-industry: healthcare
-extends:
-  - healthcare
-```
-
----
-
-## Relationship with Other Perspectives
-
-```
-Industry Vertical (Domain Compliance)
-        │
-        ├── Overlaps with Security
-        │   (HIPAA, PCI-DSS, SOC2 all have security requirements)
-        │   → Industry Vertical adds regulatory context; Security handles technical implementation
-        │
-        ├── Overlaps with Documentation
-        │   (Regulated industries require compliance documentation)
-        │   → Industry Vertical defines what docs are required; Documentation handles quality
-        │
-        ├── Overlaps with Testing
-        │   (FDA requires software validation documentation)
-        │   → Industry Vertical defines what must be tested; Testing handles how
-        │
-        └── Informs Business Sustainability
-            (Non-compliance is existential risk — fines, license revocation)
-```
+| Project Type | Weight | Notes |
+|-------------|--------|-------|
+| Healthcare / Medical | 30% | HIPAA/FDA core compliance |
+| Finance / Fintech | 30% | PCI-DSS/SOC 2 core compliance |
+| Government / Public Sector | 30% | FedRAMP/FISMA required |
+| Education / EdTech | 20% | FERPA/COPPA primary concern |
+| IoT / Embedded | 25% | IEC 62443 + regulatory per device class |
+| Any vertical with PHI/PII | 25% | Data protection adds weight |

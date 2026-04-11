@@ -105,6 +105,21 @@ User perspective focuses on *actual usage experience*, not *feature completeness
 
 ---
 
+## Checks Reference
+
+> See [`references/check-registry/check-registry.md`](../check-registry/check-registry.md) for the complete list of 9 user checks with full descriptions.
+
+**Check ID Map:**
+
+| Dimension | Check IDs |
+|-----------|-----------|
+| Error Handling (ERR) | USR_ERR_001, USR_ERR_002, USR_ERR_003 |
+| CLI Design (CLI) | USR_CLI_001, USR_CLI_002 |
+| Onboarding (ONB) | USR_ONB_001, USR_ONB_002 |
+| Documentation (DOC) | USR_DOC_001, USR_DOC_002 |
+
+---
+
 ## Evaluation Criteria
 
 | Grade | Score | Description |

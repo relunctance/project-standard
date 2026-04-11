@@ -282,6 +282,23 @@ Budgets are defined per project type in `project-standard` and can be overridden
 
 ---
 
+## Checks Reference
+
+> See [`references/check-registry/check-registry.md`](../check-registry/check-registry.md) for the complete list of 18 performance checks with full descriptions.
+
+**Check ID Map:**
+
+| Dimension | Check IDs |
+|-----------|-----------|
+| Latency (LAT) | PERF_LAT_001, PERF_LAT_002, PERF_LAT_003 |
+| Resources (RES) | PERF_RES_001, PERF_RES_002, PERF_RES_003 |
+| Scaling (SCALE) | PERF_SCALE_001, PERF_SCALE_002, PERF_SCALE_003 |
+| Database (DB) | PERF_DB_001, PERF_DB_002, PERF_DB_003 |
+| Network (NET) | PERF_NET_001, PERF_NET_002, PERF_NET_003 |
+| Load/Budget | PERF_LOAD_001, PERF_LOAD_002, PERF_LOAD_003 |
+
+---
+
 ## Relationship with Other Perspectives
 
 ```

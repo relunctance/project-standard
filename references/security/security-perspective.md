@@ -236,6 +236,26 @@ Security perspective focuses on **defensive posture** — does the project prote
 
 ---
 
+## Checks Reference
+
+> See [`references/check-registry/check-registry.md`](../check-registry/check-registry.md) for the complete list of 27 security checks with full descriptions.
+
+**Check ID Map:**
+
+| Dimension | Check IDs |
+|-----------|-----------|
+| Injection (INJ) | SEC_INJ_001, SEC_INJ_002, SEC_INJ_003 |
+| XSS | SEC_XSS_001, SEC_XSS_002, SEC_XSS_003 |
+| Auth | SEC_AUTH_001, SEC_AUTH_002, SEC_AUTH_003, SEC_AUTH_004 |
+| Secrets | SEC_SECRET_001, SEC_SECRET_002, SEC_SECRET_003 |
+| TLS | SEC_TLS_001, SEC_TLS_002 |
+| Dependencies (DEP) | SEC_DEP_001, SEC_DEP_002, SEC_DEP_003 |
+| Compliance (COMPLY) | SEC_COMPLY_001, SEC_COMPLY_002, SEC_COMPLY_003, SEC_COMPLY_004 |
+| Threat Modeling (THREAT) | SEC_THREAT_001, SEC_THREAT_002, SEC_THREAT_003 |
+| Access Control (ACCESS) | SEC_ACCESS_001, SEC_ACCESS_002 |
+
+---
+
 ## Relationship with Other Perspectives
 
 ```

@@ -142,6 +142,80 @@
 
 ---
 
+## Industry Vertical (IND)
+
+### Healthcare (HIPAA / HL7 FHIR)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_HLTH_001 | PHI encrypted at rest | Critical | Yes |
+| IND_HLTH_002 | PHI encrypted in transit (TLS 1.2+) | Critical | Yes |
+| IND_HLTH_003 | Audit logs capture all PHI access events | Critical | No |
+| IND_HLTH_004 | BAA signed with vendors handling PHI | High | No |
+| IND_HLTH_005 | Patient data retention and deletion policies documented | High | No |
+| IND_HLTH_006 | HIPAA breach notification procedure exists | Critical | No |
+| IND_HLTH_007 | FDA 21 CFR Part 11 compliance for electronic records | High | No |
+| IND_HLTH_008 | HL7 FHIR resources validated against spec version | High | Yes |
+| IND_HLTH_101 | No PHI in logs, error messages, or analytics | Critical | Yes |
+| IND_HLTH_102 | De-identification procedures for test data | High | No |
+| IND_HLTH_103 | Data backfill uses synthetic/test data only | High | Yes |
+
+### Finance (PCI-DSS / SOC 2 / SOX)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_FIN_001 | PCI-DSS scope defined and documented | Critical | No |
+| IND_FIN_002 | Cardholder data never stored; only tokenized | Critical | Yes |
+| IND_FIN_003 | PCI DSS key management implemented | Critical | No |
+| IND_FIN_004 | SOC 2 audit evidence available and current | High | No |
+| IND_FIN_005 | SOX application-level controls documented | High | No |
+| IND_FIN_006 | GLBA Safeguards Rule: data security program documented | High | No |
+| IND_FIN_007 | FINRA communication review controls in place | High | No |
+| IND_FIN_101 | All financial transactions logged with immutable audit trail | Critical | No |
+| IND_FIN_102 | Logs retained for regulatory period (min 7 years) | High | No |
+| IND_FIN_103 | Privileged access to financial systems logged | High | No |
+| IND_FIN_104 | Segregation of duties enforced in financial workflows | Critical | No |
+
+### Education (FERPA / COPPA)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_EDU_001 | FERPA: Parent/student consent for data collection | High | No |
+| IND_EDU_002 | FERPA: Directory information opt-out respected | High | No |
+| IND_EDU_003 | COPPA: Age verification or parental consent for under 13 | Critical | No |
+| IND_EDU_004 | COPPA: No behavioral profiling of children | Critical | No |
+| IND_EDU_005 | Student records access limited to educational interest | High | No |
+| IND_EDU_006 | Third-party ed-tech vendors have data sharing agreements | High | No |
+
+### Government (FedRAMP / FISMA / Section 508)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_GOV_001 | FedRAMP authorization status documented | Critical | No |
+| IND_GOV_002 | FIPS 140-2 validated cryptography in use | Critical | No |
+| IND_GOV_003 | NIST SP 800-53 controls implemented | High | No |
+| IND_GOV_004 | AC/IA/AU controls from NIST framework applied | High | No |
+| IND_GOV_005 | Data sovereignty requirements met | Critical | No |
+| IND_GOV_101 | Section 508 compliance self-assessment completed | High | No |
+| IND_GOV_102 | VPAT published | High | No |
+| IND_GOV_103 | Government user authentication via PIV/CAC support | High | No |
+
+### IoT / Embedded (IEC 62443 / FDA IoT / ETSI EN 303 645)
+
+| Check ID | Description | Severity | Auto-Actionable |
+|---------|-------------|----------|----------------|
+| IND_IOT_001 | IEC 62443 security levels defined per device class | High | No |
+| IND_IOT_002 | Firmware update mechanism signed and verified | Critical | Yes |
+| IND_IOT_003 | No hardcoded credentials in firmware | Critical | Yes |
+| IND_IOT_004 | FDA IoT cybersecurity guidance followed | Critical | No |
+| IND_IOT_005 | ETSI EN 303 645 requirements implemented | High | No |
+| IND_IOT_101 | Device telemetry authenticated and encrypted | Critical | Yes |
+| IND_IOT_102 | Default credentials must be changed on first use | Critical | Yes |
+| IND_IOT_103 | Network attack surface minimized | High | Yes |
+| IND_IOT_104 | IoT device identity and certificate management in place | High | No |
+
+---
+
 ## Deprecated Checks
 
 When a check is deprecated, it moves here with a `deprecated_at` date and `replaced_by` reference.

@@ -259,6 +259,23 @@ Using the wrong tools makes testing painful and unreliable. Each project type ha
 
 ---
 
+## Checks Reference
+
+> See [`references/check-registry/check-registry.md`](../check-registry/check-registry.md) for the complete list of 17 testing checks with full descriptions.
+
+**Check ID Map:**
+
+| Dimension | Check IDs |
+|-----------|-----------|
+| Coverage (COV) | TEST_COV_001, TEST_COV_002, TEST_COV_003 |
+| Unit Tests (UNIT) | TEST_UNIT_001, TEST_UNIT_002, TEST_UNIT_003 |
+| Integration (INTEG) | TEST_INTEG_001, TEST_INTEG_002, TEST_INTEG_003 |
+| Maintenance (MAINT) | TEST_MAINT_001, TEST_MAINT_002 |
+| CI/CD (CI) | TEST_CI_001, TEST_CI_002, TEST_CI_003 |
+| Strategy (STRAT) | TEST_STRAT_001, TEST_STRAT_002, TEST_STRAT_003 |
+
+---
+
 ## Relationship with Other Perspectives
 
 ```

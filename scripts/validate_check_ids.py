@@ -37,7 +37,10 @@ def load_registry_ids() -> set[str]:
     """Load all active check IDs from check-registry.md."""
     if not CHECK_REGISTRY.exists():
         return set()
-    return set(PERSPECTIVE_PATTERN.findall(CHECK_REGISTRY.read_text()))
+    ids = set()
+    for m in PERSPECTIVE_PATTERN.findall(CHECK_REGISTRY.read_text()):
+        ids.add(f"{m[0]}_{m[1]}_{m[2]}")
+    return ids
 
 
 def main():
@@ -65,10 +68,12 @@ def main():
                 all_checks[check_id] = []
             all_checks[check_id].append(str(main_doc.relative_to(ROOT)))
     
-    # Check for duplicates
+    # Check for duplicates (only flag if in DIFFERENT files)
+    # Note: same ID appearing in table + JSON example in same file is not a real duplicate
     for check_id, locations in all_checks.items():
-        if len(locations) > 1:
-            errors.append(f"DUPLICATE: {check_id} found in {len(locations)} places: {locations}")
+        unique_files = set(locations)
+        if len(unique_files) > 1:
+            errors.append(f"DUPLICATE: {check_id} found in {len(unique_files)} files: {list(unique_files)}")
     
     # Check format
     for check_id in all_checks:
