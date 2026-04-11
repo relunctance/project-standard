@@ -282,6 +282,7 @@ These perspectives activate **only for specific project types**:
 | ⚡ **Performance** | Backend, Infrastructure, AI/Agent | Performance issues can cause system-wide failures |
 | 💰 **Cost Efficiency** | AI/Agent, Infrastructure | Dominant operational cost driver |
 | 🔄 **Compatibility** | Backend, Frontend | Breaking changes affect consumers; stability is the contract |
+| ⚖️ **Business/Compliance** | All types | License compliance, data privacy, and regulatory obligations apply to all projects |
 
 ### Optional (Enabled Per-Project)
 

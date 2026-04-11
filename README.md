@@ -1,8 +1,8 @@
 # project-standard
 
-**The Eighteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
+**The Nineteen-Perspective Project Inspection Standard Library** — the evaluation engine behind auto-evolve.
 
-> Every project, eighteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility → Reliability → Cost Efficiency → Compatibility → Industry Vertical. One consistent standard.
+> Every project, nineteen lenses: User → Product → Project → Tech → Market Influence → Business Sustainability → Security → Performance → Testing → Integration → Observability → Documentation → i18n → Accessibility → Reliability → Cost Efficiency → Compatibility → Industry Vertical → Business/Compliance. One consistent standard.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 [![Python 3.10+](https://img.shields.io/badge/Python-3.10+-blue.svg)](https://img.shields.io/badge/Python-3.10+-blue.svg)
@@ -23,15 +23,15 @@ Developer C: "I think it's usable"
 
 No common language → Everyone talks past each other.
 
-project-standard gives project evaluation a **shared language** — eighteen perspectives + consistent standards = comparable, trackable inspection results.
+project-standard gives project evaluation a **shared language** — nineteen perspectives + consistent standards = comparable, trackable inspection results.
 
 ---
 
 ## 🎯 Key Features
 
-### Eighteen-Perspective Inspection Framework
+### Nineteen-Perspective Inspection Framework
 
-Not eighteen teams' work — eighteen lenses for one person to examine any project:
+Not nineteen teams' work — nineteen lenses for one person to examine any project:
 
 | Perspective | Ask Yourself | Finds |
 |-------------|--------------|-------|
@@ -41,18 +41,19 @@ Not eighteen teams' work — eighteen lenses for one person to examine any proje
 | ⚙️ **Tech** | Is the code healthy? | Duplicates, complexity, dependencies |
 | 📊 **Market Influence** | Is it visible and growing? | Stars, ecosystem, competitive edge |
 | 💼 **Business Sustainability** | Can it survive long-term? | Funding, governance, maintenance plan |
-| 🔒 **Security** | Is it vulnerable to attacks? | Injection, XSS, auth, compliance, threat modeling |
+| 🔒 **Security** | Is it vulnerable to attacks? | Injection, XSS, auth, threat modeling |
 | ⚡ **Performance** | Is it efficient under load? | Latency budgets, memory, scalability |
 | 🧪 **Testing** | Is it protected from regressions? | Coverage, tooling matrix, CI enforcement |
-| 🔗 **Integration** | Does it integrate cleanly? | Dependency health, API contracts, compatibility |
+| 🔗 **Integration** | Does it integrate cleanly? | Dependency health, API contracts |
 | 📡 **Observability** | Can you diagnose it when it breaks? | Logs, metrics, traces, alerting |
 | 📚 **Documentation** | Can users and contributors succeed? | Onboarding, reference, architecture |
-| 🌍 **i18n** | Can global users use it? | Locale support, RTL, content localization |
-| ♿ **Accessibility** | Can users with disabilities use it? | Keyboard nav, screen reader, contrast |
+| 🌍 **i18n** | Can global users use it? | Locale, RTL, cultural localization |
+| ♿ **Accessibility** | Can users with disabilities use it? | WCAG, keyboard nav, screen reader |
 | 🔄 **Reliability** | Does it fail gracefully? | SLA, failover, backup, disaster recovery |
 | 💰 **Cost Efficiency** | Is it cost-effective? | Compute, storage, AI/ML, CI/CD costs |
-| 🔀 **Compatibility** | Can it evolve without breaking users? | API versioning, backward/forward compatibility |
-| 🏢 **Industry Vertical** | Does it meet industry requirements? | Healthcare/Finance/Education/Government/IoT/Custom |
+| 🔀 **Compatibility** | Can it evolve without breaking users? | API versioning, backward/forward compat |
+| 🏢 **Industry Vertical** | Does it meet industry requirements? | Healthcare/Finance/Education/Government/IoT |
+| ⚖️ **Business/Compliance** | Is it legally compliant? | License compliance, data privacy, IP |
 
 ### Two-Level Project Taxonomy (12+ project types)
 
@@ -121,6 +122,8 @@ references/
 │   └── compatibility-perspective.md    ← API versioning + backward/forward compatibility
 ├── industry-vertical/
 │   └── industry-vertical-perspective.md ← Healthcare/Finance/Education/Government/IoT/Custom
+├── business-compliance/
+│   └── business-compliance-perspective.md ← License compliance + data privacy + IP + regulatory
 ├── scoring-algorithm.md               ← Unified scoring methodology
 ├── arbitration-rules.md              ← Cross-perspective conflict resolution
 ├── product-requirements.md            ← Product promises vs reality
@@ -162,14 +165,14 @@ cat references/code-standards.md
 
 ## 🔍 Project Type Weight Reference
 
-| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Integr | Observ | Docs | i18n | a11y | Rel | Cost | Compat | Ind |
-|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|--------|------|------|------|-----|------|-------|-----|
-| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 10% | 20% | 10% | 10% | 10% | 5% | 15% | — | — | 10% | — |
-| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 15% | 5% | — | — | 20% | — | 20% | — |
-| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 15% | 5% | 5% | 5% | 15% | 25% | 15% | — |
-| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 20% | 5% | — | — | 25% | 20% | 20% | — |
-| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 5% | 40% | 10% | 5% | — | — | — | — |
-| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% | 10% | 5% | 5% | 10% | 10% | 10% | — |
+| Business Form | User | Product | Project | Tech | Mkt Inf | Biz Sus | Sec | Perf | Test | Integr | Observ | Docs | i18n | a11y | Rel | Cost | Compat | Ind | B/C |
+|--------------|------|---------|---------|------|---------|---------|-----|------|------|--------|--------|------|------|------|-----|------|-------|-----|-----|
+| **Frontend** | 35% | 25% | 10% | 15% | 5% | 5% | 15% | 10% | 20% | 10% | 10% | 10% | 5% | 15% | — | — | 10% | — | 10% |
+| **Backend** | 25% | 20% | 15% | 20% | 5% | 10% | 20% | 15% | 15% | 15% | 15% | 5% | — | — | 20% | — | 20% | — | 15% |
+| **AI/Agent** | 25% | 30% | 10% | 15% | 10% | 10% | 15% | 10% | 15% | 15% | 15% | 5% | 5% | 5% | 15% | 25% | 15% | — | 15% |
+| **Infrastructure** | 15% | 20% | 15% | 20% | 5% | 15% | 20% | 20% | 15% | 20% | 20% | 5% | — | — | 25% | 20% | 20% | — | 15% |
+| **Content/Docs** | 30% | 35% | 10% | 5% | 10% | 5% | 5% | 5% | 5% | 5% | 5% | 40% | 10% | 5% | — | — | — | — | 10% |
+| **Generic** | 25% | 25% | 15% | 15% | 5% | 10% | 15% | 15% | 15% | 10% | 10% | 10% | 5% | 5% | 10% | 10% | 10% | — | 15% |
 
 *— = Type-required (active only for that project type) | Ind = Industry Vertical (opt-in)*
 
@@ -213,7 +216,7 @@ Core logic (Logic/Service/Dao) requires **100% coverage**.
 ```
 project-standard  ← Defines standards (referee)
        ↑
-       │ Eighteen-perspective framework + reference docs
+       │ Nineteen-perspective framework + reference docs
        │
 auto-evolve      ← Executes inspection (athlete)
        ↓
@@ -224,7 +227,7 @@ auto-evolve      ← Executes inspection (athlete)
 
 ## Related Projects
 
-- [auto-evolve](https://github.com/relunctance/auto-evolve) — Eighteen-perspective automated inspection engine
+- [auto-evolve](https://github.com/relunctance/auto-evolve) — Nineteen-perspective automated inspection engine
 - [SoulForce](https://github.com/relunctance/soul-force) — AI Agent memory evolution system
 - [hawk-bridge](https://github.com/relunctance/hawk-bridge) — OpenClaw context memory integration
 
