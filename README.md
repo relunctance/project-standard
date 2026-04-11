@@ -128,7 +128,14 @@ references/
 ├── arbitration-rules.md              ← Cross-perspective conflict resolution
 ├── user-interaction-protocol.md    ← When/how to ask user for confirmation
 ├── fix-action-registry/            ← Standardized auto-fix actions
-├── scanner-contract/              ← Scanner interface + execution model
+├── scanner-contract/
+│   ├── scanner-contract.md        ← Interface specification (reference)
+│   ├── llm_evaluator.py         ← LLM评分子引擎（可用于各scanner）
+│   ├── security_scanner.py      ← Security Scanner完整示例实现
+│   └── test_scanner_contract.py ← Scanner测试框架 + 合同验证
+├── report-generator/
+│   └── report_generator.py       ← Markdown/HTML/JSON/飞书卡片报告生成器
+├── scan-history/                  ← Scan history storage + trend format
 ├── scan-history/                  ← Scan history storage + trend format
 ├── perspective-config-schema.md     ← perspective-config.yaml完整schema
 ├── auto-evolve-integration.md      ← How auto-evolve loads and executes
